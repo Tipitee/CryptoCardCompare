@@ -23,8 +23,10 @@ const MARKERS = {
   en: [' the ', ' with ', ' your ', ' and ', ' for ', ' without ', ' which ', ' this ', ' you ', ' are ', ' is ', ' of the ', ' offers '],
   fr: [' le ', ' les ', ' avec ', ' votre ', ' des ', ' sans ', ' est ', ' vous ', ' une ', ' qui ', ' pour ', ' dans ', ' cette '],
   de: [' der ', ' die ', ' und ', ' mit ', ' ohne ', ' ist ', ' für ', ' eine ', ' den ', ' das ', ' sie ', ' auch ', ' nicht '],
-  es: [' el ', ' con ', ' sin ', ' una ', ' para ', ' los ', ' que ', ' del ', ' por ', ' más ', ' como '],
+  es: [' el ', ' con ', ' sin ', ' una ', ' los ', ' las ', ' del ', ' por ', ' más ', ' muy ', ' pero ', ' es '],
   it: [' il ', ' con ', ' senza ', ' una ', ' per ', ' che ', ' della ', ' più ', ' come ', ' sono ', ' questa '],
+  // PT était absent → tout article PT marquait "es" par défaut (faux positifs).
+  pt: [' não ', ' são ', ' com ', ' sem ', ' uma ', ' dos ', ' das ', ' mais ', ' muito ', ' já ', ' até ', ' também ', ' às ', ' tua ', ' teus ', ' o cartão ', ' os cartões ', ' levantamento ', ' gratuito ', ' é '],
 };
 function scores(text) {
   const t = (' ' + (text || '').toLowerCase() + ' ').replace(/\s+/g, ' ');

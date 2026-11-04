@@ -653,3 +653,13 @@ Sources: buyer-queries.csv (25 q), sitemaps thematic/pages/blog/reviews (581 pos
 - **Gate** : nouvelle page = volume/doublon → refusé.
 - **Anomalie persistante** : slugs FR (`carte-crypto-plafonds-limites-guide-complet`, `declarer-cashback-crypto-impots-guide-complet`) sous /de /es /it /en/blog/ → slug non localisé à corriger. Marché `pt` toujours absent d'`overview.md` (maj datée 2026-07-16, périmée).
 - **Action n°1 cette semaine** : écrire 09-25 BRIEF 1 `/de/bitpanda-karte-stufen` (jamais exécuté), puis reformats BRIEF 2/3.
+
+---
+
+## Run 2026-10-30 (A8 content-gap) — AUCUN NOUVEAU BRIEF (saturation, 8e run consécutif)
+- **Pass 1** : sitemaps re-fetchés (thematic 66 URLs listées, tronqué après `de/krypto-karte-ohne-kyc` ; blog ~14 sujets × 5-6 langues ; reviews 13 cartes × 5 langues, +pt thématiques/blog). Les 25 buyer queries restent couvertes ou déjà en file. UK = partielle, déjà briefée (`/en/crypto-cards-uk`). Aucune query sans slug.
+- **Pass 2** : cryptocardindex.com → seulement annuaires tiers (Product Hunt, hunted.space, peerlist), pas de guide dédié. Koinly → blog général, rien de neuf sur les cartes (fiscalité cartes déjà couverte par le cluster fiscal briefé 09-04).
+- **Pass 3** : rien de nouveau (reformats BTC-cashback / sans-staking déjà briefés 09-25 BRIEF 2/3).
+- **Gate** : nouvelle page = volume/doublon → refusé.
+- **Anomalies** : slugs FR (`carte-crypto-plafonds-limites-guide-complet`, `declarer-cashback-crypto-impots-guide-complet`) toujours non localisés sous /de /es /it /en/blog/ ; marché `pt` absent d'overview.md (maj 2026-07-16 périmée).
+- **Action n°1 cette semaine** : écrire 09-25 BRIEF 1 `/de/bitpanda-karte-stufen` (jamais exécuté), puis reformats BRIEF 2/3.

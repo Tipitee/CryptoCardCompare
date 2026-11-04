@@ -25,10 +25,18 @@ Mis à jour chaque semaine par les automations. C'est LE fichier à ouvrir.
 - Clics plats + visibilité ↑ = l'AI SEO compose de façon invisible au rank tracker → tenir le cap.
 - Un marché ↑ et un autre ↓ = aller voir le weekly report segmenté avant de conclure.
 
-## Focus de la semaine (maj 2026-10-26 — A12 Weekly Digest)
+## Focus de la semaine (maj 2026-11-02 — A12 Weekly Digest)
+> A12 02/11 : tech 🟡 5/6 (27/10, 404 à confirmer) ; SERP 29/10 absent top 10 sur 12/12 (Bleap #1 DE/ES, penchan.co entrant BE/AT) ; IA 0/25 (28/10) ; decay et striking-distance vides (export GSC figé depuis 14/09, 49 j) ; aucun CRITIQUE → priorité = **content-gap**. Digest : `reporting/digest-2026-11-02.md`.
+
+**Action de la semaine : rédiger et publier BRIEF 1 du run content-gap du 25/09 — `/de/bitpanda-karte-stufen` (+ en/fr/es/it), non exécuté depuis 5+ sem. ; vérifier paliers/seuils/taux dans `cards` avant publication.** Détail : `seo/state/content-gap-queue.md` (Run 2026-09-25). _Baselines manquantes : export GSC frais ; `internal-link-finder` ; outreach (domaines référents ≈ 0) ; `curl -I` sur le 404 DE._
+
+<details><summary>Focus précédent (2026-10-26)</summary>
+
 > A12 26/10 : tech 🟢 6/6 (20/10) ; SERP 22/10 absent top 10 sur 12/12 (Bleap en hausse) ; IA 0/25 (21/10) ; decay et striking-distance vides (export GSC figé depuis 14/09, 42 j) ; content-gap saturé → priorité = **content-gap**. Digest : `reporting/digest-2026-10-26.md`.
 
 **Action de la semaine : rédiger et publier BRIEF 1 du run content-gap du 25/09 — `/de/bitpanda-karte-stufen` (+ en/fr/es/it), non exécuté depuis 4+ sem. ; vérifier paliers/seuils/taux dans `cards` avant publication.** Détail : `seo/state/content-gap-queue.md` (Run 2026-09-25). _Baselines manquantes : export GSC frais ; `internal-link-finder` ; outreach (domaines référents ≈ 0) non lancé._
+
+</details>
 
 <details><summary>Focus précédent (2026-10-19)</summary>
 

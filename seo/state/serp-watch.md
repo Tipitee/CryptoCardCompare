@@ -149,3 +149,15 @@ Concurrents suivis : cryptocardindex.com, koinly.io, journalducoin.com, cryptona
 | 2026-10-22 | miglior carta crypto | it | absent top 10 | aranzulla.it | non détecté (à confirmer) — stable ; bleap #2-3, sostariffe #4, waltio #5, datawallet #6 |
 | 2026-10-22 | carte crypto belgique | be | absent top 10 | rtbf.be (actu) | non détecté (à confirmer) — stable ; lalibre #2, nrmagazine #3-4, bitget wiki #5, bleap #7, defillama #8 |
 | 2026-10-22 | krypto karte österreich | at | absent top 10 | trendingtopics.eu (tenx) | non détecté (à confirmer) — stable ; t3n #2, capitalo #3, vol.at #4, mydealz #6, bleap #7 |
+| 2026-10-29 | meilleure carte crypto | fr | absent top 10 | kucoin.com/fr | non détecté (géo-US, à confirmer) — stable vs 10-22 ; journaldugeek #2, presse-citron #3, datawallet #4, plisio #5, bleap #5-7, cryptoactu #8, cryptoast ~#10, hellosafe ~#11, moneyradar ~#13 ; journalducoin hors top visible |
+| 2026-10-29 | carte crypto cashback | fr | absent top 10 | kucoin.com/fr | non détecté (à confirmer) — leader bourseinside → kucoin (oscillation récurrente) ; cryptoast #2, journalducoin #3, connectbanque #5, penchan.co #6 (entrant, à confirmer) |
+| 2026-10-29 | crypto.com carte avis | fr | absent top 10 | journalducoin.com | non détecté (à confirmer) — stable, journalducoin #1-2 confirmé 5 runs de suite ; cryptoast #3-5, hellosafe #6, cryptonaute ~#18 |
+| 2026-10-29 | beste krypto karte | de | absent top 10 | bleap.finance | non détecté (à confirmer) — stable vs 10-22 ; hellosafe.ch #2, blockspot #3, cryptocards.so #4-5 |
+| 2026-10-29 | bitcoin karte | de | absent top 10 | rechtslupe.de (info) | non détecté — SERP navigationnelle/bruit, non cible ; stable |
+| 2026-10-29 | krypto karte cashback | de | absent top 10 | mydealz.de (deal Kraken) | non détecté (à confirmer) — stable ; quicknode #2, bleap #3, penchan.co #5, finanzwissen #7, diefinanzarena #9 |
+| 2026-10-29 | best crypto card europe | en | absent top 10 | jeangalea.com | non détecté (à confirmer) — stable ; bleap x7 locales #2-9, cryptoslate #7 ; koinly.io toujours absent |
+| 2026-10-29 | best crypto card uk | en | absent top 10 | defillama.com/crypto-cards | non détecté (à confirmer) — stable ; cryptoslate #2 (retour top 5, non suivi), coingecko #4, coingape #9, cryptocards.so #13 ; spam ubiwhere/munimariquina occupant 6-8 |
+| 2026-10-29 | mejor tarjeta cripto | es | absent top 10 | bleap.finance | non détecté (à confirmer) — stable vs 10-22 ; criptonoticias #2, cryptomus #3, bybit wiki #5, cryptocards.so #7 |
+| 2026-10-29 | miglior carta crypto | it | absent top 10 | aranzulla.it | non détecté (à confirmer) — stable ; bleap #2-3, sostariffe #4, waltio #5, datawallet #6 |
+| 2026-10-29 | carte crypto belgique | be | absent top 10 | penchan.co/cards/be | non détecté (à confirmer) — MATÉRIEL (à confirmer) : nouvel entrant penchan.co #1-2 (leader rtbf → penchan) ; rtbf #3, nrmagazine #4, lalibre #5, bitget wiki #7 |
+| 2026-10-29 | krypto karte österreich | at | absent top 10 | trendingtopics.eu (tenx) | non détecté (à confirmer) — stable ; penchan.co #2 (entrant), t3n #3, capitalo #5, vol.at #6 |
