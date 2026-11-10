@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle, ChevronRight, XCircle, Star, ExternalLink, Shield, Zap, CreditCard, HeadphonesIcon, DollarSign } from 'lucide-react';
 import comparisonAllowlist from '../../scripts/comparison-allowlist.json';
@@ -452,6 +453,35 @@ export default function ReviewPage() {
 
   // ── Hreflang ─────────────────────────────────────────────────────────────────
   useHreflang(l => `https://topcryptocards.eu/${l}/${ROUTE_TRANSLATIONS[l as keyof typeof ROUTE_TRANSLATIONS]?.reviews ?? 'reviews'}/${slug}`, [slug]);
+
+  // ── Schema.org Product + editorial Review (review-star rich result) ──────────
+  // FinancialProduct (card pages) is NOT eligible for Google review stars; a Product
+  // with a single editorial Review + reviewRating is. We review third-party cards, so
+  // this is not a self-serving review. Skipped for noindex/discontinued reviews.
+  useEffect(() => {
+    const id = 'schema-review-product';
+    document.getElementById(id)?.remove();
+    if (!review || (slug ? DISCONTINUED_REVIEWS.has(slug) : false)) return;
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: review.cardName,
+      image: review.realCardImage || 'https://topcryptocards.eu/og-default.jpg',
+      brand: { '@type': 'Brand', name: review.issuer },
+      review: {
+        '@type': 'Review',
+        reviewRating: { '@type': 'Rating', ratingValue: review.globalRating, bestRating: 5, worstRating: 1 },
+        author: { '@type': 'Organization', name: 'TopCryptoCards' },
+        datePublished: review.updatedAt,
+      },
+    };
+    const el = document.createElement('script');
+    el.id = id;
+    el.type = 'application/ld+json';
+    el.textContent = JSON.stringify(schema);
+    document.head.appendChild(el);
+    return () => { document.getElementById(id)?.remove(); };
+  }, [review, slug]);
 
   if (!review) {
     return (

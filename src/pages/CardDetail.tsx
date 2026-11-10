@@ -316,7 +316,7 @@ export default function CardDetail() {
         availability: 'https://schema.org/InStock',
       },
       additionalProperty: [
-        { '@type': 'PropertyValue', name: 'Cashback', value: `${card.cashbackPremium || card.cashbackBase || 0}%` },
+        { '@type': 'PropertyValue', name: 'Cashback', value: `${headlineCb}%` },
         { '@type': 'PropertyValue', name: 'Network', value: card.cardNetwork || 'Visa/Mastercard' },
       ],
     };
