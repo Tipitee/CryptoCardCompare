@@ -27,7 +27,7 @@ function formatDate(iso: string): string {
 
 // ── Login screen ──────────────────────────────────────────────────────────────
 function LoginScreen({ onLogin }: { onLogin: (secret: string) => void }) {
-  const [value, setValue] = useState('admin');
+  const [value, setValue] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
