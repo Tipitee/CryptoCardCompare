@@ -64,6 +64,21 @@ const REVIEW_LINK_LABEL: Record<string, string> = {
   fr: 'Avis complet', de: 'Vollständige Bewertung', es: 'Reseña completa',
   it: 'Recensione completa', en: 'Full review', pt: 'Análise completa',
 };
+// Brand label for SEO titles (brandId → display). Only 'crypto-com' needs an
+// override; other brandIds prettify correctly from the slug. Used to prefix the
+// brand on tier/model cards whose name omits it (e.g. "Midnight Blue" →
+// "Crypto.com Midnight Blue", "Krak Card" → "Kraken Krak Card") so the SERP
+// title matches brand queries ("crypto com midnight blue card", "kraken").
+const BRAND_LABEL: Record<string, string> = {
+  'crypto-com': 'Crypto.com',
+};
+function brandedTitleName(name: string, brandId?: string): string {
+  if (!brandId) return name;
+  const label = BRAND_LABEL[brandId]
+    ?? brandId.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(' ');
+  const firstTok = label.toLowerCase().split(/[\s.]+/)[0];
+  return name.toLowerCase().includes(firstTok) ? name : `${label} ${name}`;
+}
 // ── Generated-content section labels ─────────────────────────────────────────
 const OVERVIEW_LABEL: Record<string, string> = {
   fr: 'Présentation', de: 'Beschreibung', es: 'Descripción', it: 'Descrizione', en: 'Overview', pt: 'Apresentação',
@@ -261,8 +276,9 @@ export default function CardDetail() {
   const headlineCb = card ? (card.cashbackNoStaking || card.cashbackBase || 0) : 0;
   // Title: prefer the data-driven, benefit-led template over the (more generic,
   // sometimes stale) Supabase meta_title → consistent CTR snippet across all cards.
+  const titleName = card ? brandedTitleName(card.name, card.brandId) : '';
   const seoTitle = card
-    ? (TITLE_TPL[contentLang] ?? TITLE_TPL.en)(card.name, headlineCb, card.annualFees)
+    ? (TITLE_TPL[contentLang] ?? TITLE_TPL.en)(titleName, headlineCb, card.annualFees)
     : 'TopCryptoCards';
   const seoDesc = card
     ? (article?.meta_description || (DESC_TPL[contentLang] ?? DESC_TPL.en)(card.name, card.issuer, headlineCb, card.annualFees))

@@ -1423,22 +1423,32 @@ const THEME_FILTERS: Record<string, (card: any) => boolean> = {
   austria:      () => true,
   iban:         (c) => Array.isArray(c.extras) && c.extras.some((e: string) => ['french_iban', 'sepa_free', 'eu_iban'].includes(e)),
 };
+// Honest headline cashback = the BASE (no-staking) rate, never the staking/promo
+// premium tier. Keeps thematic lists consistent with card pages and stops inflated
+// "20%" category rates (e.g. Bleap) from leading free-card lists. 0 is a real value
+// (?? not ||) so a base-0 staking card shows 0%, not its premium.
+const honestCb = (c: any): number => (c?.cashback_base ?? c?.cashback_premium ?? 0);
+// Cashback-driven money pages now sort by HONEST base rate, then Trust Score as
+// tiebreaker → credible cards (Ledger, Deblock, Kraken, Bitpanda, Nexo) surface
+// above obscure low-trust cards that only look good on their premium tier.
+const byHonestCbThenTrust = (a: any, b: any) =>
+  (honestCb(b) - honestCb(a)) || ((b.trust_score || 0) - (a.trust_score || 0));
 const THEME_SORT: Record<string, (a: any, b: any) => number> = {
   credit:       (a, b) => (b.trust_score || 0) - (a.trust_score || 0),
   business:     (a, b) => (b.trust_score || 0) - (a.trust_score || 0),
   bitcoin:      (a, b) => (b.trust_score || 0) - (a.trust_score || 0),
   best:         (a, b) => (b.trust_score || 0) - (a.trust_score || 0),
-  cashback:     (a, b) => (b.cashback_premium || b.cashback_base || 0) - (a.cashback_premium || a.cashback_base || 0),
-  'no-fees':    (a, b) => (b.cashback_premium || b.cashback_base || 0) - (a.cashback_premium || a.cashback_base || 0),
-  'no-staking': (a, b) => (b.cashback_premium || b.cashback_base || 0) - (a.cashback_premium || a.cashback_base || 0),
+  cashback:     byHonestCbThenTrust,
+  'no-fees':    byHonestCbThenTrust,
+  'no-staking': byHonestCbThenTrust,
   france:       (a, b) => (b.trust_score || 0) - (a.trust_score || 0),
-  virtual:      (a, b) => (b.cashback_premium || b.cashback_base || 0) - (a.cashback_premium || a.cashback_base || 0),
+  virtual:      byHonestCbThenTrust,
   physical:     (a, b) => (b.trust_score || 0) - (a.trust_score || 0),
-  beginner:     (a, b) => (b.cashback_premium || b.cashback_base || 0) - (a.cashback_premium || a.cashback_base || 0),
+  beginner:     byHonestCbThenTrust,
   'no-kyc':     (a, b) => (b.trust_score || 0) - (a.trust_score || 0),
   '2026':       (a, b) => (b.trust_score || 0) - (a.trust_score || 0),
   travel:       (a, b) => (b.trust_score || 0) - (a.trust_score || 0),
-  rewards:      (a, b) => (b.cashback_premium || b.cashback_base || 0) - (a.cashback_premium || a.cashback_base || 0),
+  rewards:      byHonestCbThenTrust,
   belgium:      (a, b) => (b.trust_score || 0) - (a.trust_score || 0),
   austria:      (a, b) => (b.trust_score || 0) - (a.trust_score || 0),
   iban:         (a, b) => (b.trust_score || 0) - (a.trust_score || 0),
@@ -1552,7 +1562,7 @@ const THEME_BLOG_LINKS: Record<string, Record<string, { slug: string; title: str
     de: [{ slug: 'kryptokarte-ohne-jahresgebuhren-unsere-auswahl', title: 'Krypto-Karte ohne Jahresgebühren: unsere Auswahl' }],
     es: [{ slug: 'tarjeta-crypto-sin-cuotas-anuales-nuestra-seleccion', title: 'Tarjeta crypto sin cuotas anuales: nuestra selección' }],
     it: [{ slug: 'carta-crypto-senza-commissioni-annuali-la-nostra-selezione', title: 'Carta crypto senza commissioni: la nostra selezione' }],
-    en: [{ slug: 'the-best-zero-fee-crypto-cards-in-2025',        title: 'The best zero-fee crypto cards' }],
+    en: [{ slug: 'crypto-card-with-no-annual-fees-our-2026-selection', title: 'Crypto cards with no annual fees: our 2026 selection' }],
   },
   'no-staking': {
     fr: [{ slug: 'meilleure-carte-crypto-sans-staking-2026',      title: 'Meilleure carte crypto sans staking 2026' }],
@@ -1864,7 +1874,7 @@ export default function ThematicPage({ theme }: ThematicPageProps) {
         const FREE_LABEL: Record<string, string> = { fr: 'Gratuit', de: 'Kostenlos', es: 'Gratis', it: 'Gratuito', en: 'Free', pt: 'Grátis' };
         const NO_STAKING_LABEL: Record<string, string> = { fr: 'Non requis', de: 'Nicht erf.', es: 'No requerido', it: 'Non richiesto', en: 'Not required', pt: 'Não exigido' };
         function fmtCashback(c: any): string {
-          const val = c.cashback_premium || c.cashback_base;
+          const val = honestCb(c);
           return val ? `${val}%` : '-';
         }
         function fmtFees(c: any): string {
@@ -1964,9 +1974,9 @@ export default function ThematicPage({ theme }: ThematicPageProps) {
                 <p className="text-slate-400 text-sm mb-3">{card.issuer}</p>
 
                 <div className="flex flex-wrap gap-2 text-xs">
-                  {(card.cashback_premium || card.cashback_base) ? (
+                  {honestCb(card) ? (
                     <span className="inline-flex items-center gap-1 bg-cyan-500/10 text-cyan-400 font-medium px-2 py-0.5 rounded-full">
-                      💰 {card.cashback_premium || card.cashback_base}%
+                      💰 {honestCb(card)}%
                     </span>
                   ) : null}
                   <span className="inline-flex items-center gap-1 bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">
