@@ -222,24 +222,50 @@ const URLS = [
   `${BASE}/pt/blog/cartoes-crypto-legalidade-portugal-2026`,
 ];
 
-// ── Submit ────────────────────────────────────────────────────────────────────
+// ── URL source ────────────────────────────────────────────────────────────────
+// Default: the curated list above. With --from-sitemaps: every canonical <loc>
+// from public/sitemap-*.xml (no-slash URLs → never pings a trailing-slash dup).
+// Useful to force a broad recrawl after site-wide title/schema changes.
+async function collectUrls() {
+  if (!process.argv.includes('--from-sitemaps')) return URLS;
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const dir = 'public';
+  const files = readdirSync(dir).filter(f => /^sitemap.*\.xml$/.test(f));
+  const set = new Set();
+  for (const f of files) {
+    const xml = readFileSync(`${dir}/${f}`, 'utf8');
+    for (const m of xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
+      const u = m[1].trim();
+      if (u.endsWith('.xml')) continue;           // skip nested sitemap indexes
+      set.add(u.replace(/\/$/, u.endsWith('.eu/') ? '/' : '')); // strip trailing slash (keep bare host)
+    }
+  }
+  const urls = [...set];
+  console.log(`IndexNow — ${urls.length} URLs collectées depuis ${files.length} sitemap(s).`);
+  return urls;
+}
+
+// IndexNow recommande ≤10 000 URLs par requête : on découpe par lots.
+function chunk(arr, n) { const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; }
+
 async function submit() {
-  const body = JSON.stringify({ host: HOST, key: KEY, urlList: URLS });
-
-  console.log(`IndexNow — submitting ${URLS.length} URLs to Bing…`);
-
-  const res = await fetch('https://api.indexnow.org/indexnow', {
-    method:  'POST',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body,
-  });
-
-  if (res.ok || res.status === 202) {
-    console.log(`✓ IndexNow accepted (HTTP ${res.status})`);
-  } else {
-    const text = await res.text().catch(() => '');
-    console.error(`✗ IndexNow returned HTTP ${res.status}: ${text}`);
-    process.exit(1);
+  const urls = await collectUrls();
+  const batches = chunk(urls, 10000);
+  console.log(`IndexNow — soumission de ${urls.length} URLs à Bing (${batches.length} lot(s))…`);
+  for (const [i, batch] of batches.entries()) {
+    const body = JSON.stringify({ host: HOST, key: KEY, urlList: batch });
+    const res = await fetch('https://api.indexnow.org/indexnow', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body,
+    });
+    if (res.ok || res.status === 202) {
+      console.log(`✓ Lot ${i + 1}/${batches.length} accepté (HTTP ${res.status}, ${batch.length} URLs)`);
+    } else {
+      const text = await res.text().catch(() => '');
+      console.error(`✗ Lot ${i + 1}: IndexNow HTTP ${res.status}: ${text}`);
+      process.exit(1);
+    }
   }
 }
 

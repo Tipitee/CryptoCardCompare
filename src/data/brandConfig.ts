@@ -685,7 +685,7 @@ export const BRAND_CONFIG: Record<string, BrandMeta> = {
     regulation: 'MiCA (EEA), VARA (Dubaï)',
     seo: {
       fr: {
-        title: `Carte Bybit ${YEAR}, Cashback crypto, conditions et avis | TopCryptoCards`,
+        title: `Cartes Bybit ${YEAR} : Bybit Card, frais, avis & comparatif | TopCryptoCards`,
         description: `Tout sur la carte Bybit Card en ${YEAR} : cashback en BIT, frais, disponibilité en Europe et conditions d'utilisation.`,
         intro: `La Bybit Card est une carte Visa débitée directement depuis votre compte Bybit. Cashback en BIT selon votre volume de trading, disponible dans toute l'EEA depuis l'obtention de sa licence MiCA.`,
         outro: `La Bybit Card convient particulièrement aux traders actifs sur Bybit qui souhaitent utiliser leurs gains directement. Le cashback est lié au volume de trading mensuel.`,
@@ -713,7 +713,7 @@ export const BRAND_CONFIG: Record<string, BrandMeta> = {
         ],
       },
       de: {
-        title: `Bybit Karte ${YEAR}, Krypto-Cashback und Bedingungen | TopCryptoCards`,
+        title: `Bybit Karten ${YEAR}: Bybit Card, Gebühren, Test & Vergleich | TopCryptoCards`,
         description: `Alles über die Bybit Card ${YEAR}: BIT Cashback, Gebühren, Verfügbarkeit in Europa.`,
         intro: `Die Bybit Card ist eine Visa-Karte, die direkt von Ihrem Bybit-Konto belastet wird. Cashback in BIT abhängig von Ihrem Trading-Volumen, verfügbar in der gesamten EEA dank MiCA-Lizenz.`,
         outro: `Die Bybit Card eignet sich besonders für aktive Bybit-Trader, die ihre Gewinne direkt nutzen möchten. Das Cashback hängt vom monatlichen Trading-Volumen ab.`,
@@ -741,7 +741,7 @@ export const BRAND_CONFIG: Record<string, BrandMeta> = {
         ],
       },
       es: {
-        title: `Tarjeta Bybit ${YEAR}, Cashback crypto y condiciones | TopCryptoCards`,
+        title: `Tarjetas Bybit ${YEAR}: Bybit Card, comisiones, opinión y comparativa | TopCryptoCards`,
         description: `Todo sobre la Bybit Card en ${YEAR}: cashback en BIT, comisiones, disponibilidad en Europa.`,
         intro: `La Bybit Card es una tarjeta Visa debitada directamente desde tu cuenta Bybit. Cashback en BIT según tu volumen de trading, disponible en toda la EEA gracias a la licencia MiCA.`,
         outro: `La Bybit Card es especialmente adecuada para traders activos en Bybit que quieren usar sus ganancias directamente. El cashback está vinculado al volumen mensual de trading.`,
@@ -769,7 +769,7 @@ export const BRAND_CONFIG: Record<string, BrandMeta> = {
         ],
       },
       it: {
-        title: `Carta Bybit ${YEAR}, Cashback crypto e condizioni | TopCryptoCards`,
+        title: `Carte Bybit ${YEAR}: Bybit Card, costi, recensione e confronto | TopCryptoCards`,
         description: `Tutto sulla Bybit Card nel ${YEAR}: cashback in BIT, commissioni, disponibilità in Europa.`,
         intro: `La Bybit Card è una carta Visa addebitata direttamente dal tuo conto Bybit. Cashback in BIT in base al tuo volume di trading, disponibile in tutta l'EEA grazie alla licenza MiCA.`,
         outro: `La Bybit Card è particolarmente adatta ai trader attivi su Bybit che vogliono usare i propri guadagni direttamente. Il cashback è legato al volume mensile di trading.`,
@@ -797,7 +797,7 @@ export const BRAND_CONFIG: Record<string, BrandMeta> = {
         ],
       },
       en: {
-        title: `Bybit Card ${YEAR}, Crypto Cashback, Conditions & Review | TopCryptoCards`,
+        title: `Bybit Cards ${YEAR}: Bybit Card, fees, review & comparison | TopCryptoCards`,
         description: `Everything about the Bybit Card in ${YEAR}: BIT cashback, fees, European availability.`,
         intro: `The Bybit Card is a Visa debit card charged directly from your Bybit account. BIT cashback based on monthly trading volume, available across the EEA under MiCA licensing.`,
         outro: `The Bybit Card is best suited for active Bybit traders who want to spend their gains directly. Cashback is tied to monthly trading volume.`,
@@ -1138,7 +1138,7 @@ export const BRAND_CONFIG: Record<string, BrandMeta> = {
     regulation: 'FCA (UK), SEC/FinCEN (US)',
     seo: {
       fr: {
-        title: `Carte Coinbase ${YEAR}, Disponible en Europe (0% cashback) | TopCryptoCards`,
+        title: `Cartes Coinbase ${YEAR} : Coinbase Card, frais, avis & comparatif | TopCryptoCards`,
         description: `Carte Coinbase Card disponible en Europe en ${YEAR}. Attention : le programme de récompenses est US uniquement, 0% cashback pour les utilisateurs EU/UK.`,
         intro: `La Coinbase Card est disponible en Europe, mais son programme de récompenses crypto est réservé aux utilisateurs américains. En EU/UK, la carte fonctionne comme une simple carte Visa débit crypto sans cashback.`,
         outro: `Si vous recherchez du cashback en Europe, d'autres cartes comme Crypto.com ou Wirex sont plus adaptées. La Coinbase Card reste utile pour accéder facilement à vos fonds Coinbase depuis la carte.`,
@@ -1166,7 +1166,7 @@ export const BRAND_CONFIG: Record<string, BrandMeta> = {
         ],
       },
       de: {
-        title: `Coinbase Karte ${YEAR}, In Europa verfügbar (0% Cashback) | TopCryptoCards`,
+        title: `Coinbase Karten ${YEAR}: Coinbase Card, Gebühren, Test & Vergleich | TopCryptoCards`,
         description: `Coinbase Card in Europa verfügbar ${YEAR}. Achtung: Das Prämienprogramm gilt nur für US-Nutzer, 0% Cashback für EU/UK-Nutzer.`,
         intro: `Die Coinbase Card ist in Europa verfügbar, aber ihr Krypto-Prämienprogramm ist auf US-Nutzer beschränkt. In der EU/UK funktioniert die Karte als einfache Visa-Debitkarte ohne Cashback.`,
         outro: `Wenn Sie in Europa Cashback suchen, sind andere Karten wie Crypto.com oder Wirex besser geeignet.`,
@@ -1194,7 +1194,7 @@ export const BRAND_CONFIG: Record<string, BrandMeta> = {
         ],
       },
       es: {
-        title: `Tarjeta Coinbase ${YEAR}, Disponible en Europa (0% cashback) | TopCryptoCards`,
+        title: `Tarjetas Coinbase ${YEAR}: Coinbase Card, comisiones, opinión y comparativa | TopCryptoCards`,
         description: `Coinbase Card disponible en Europa en ${YEAR}. Atención: el programa de recompensas es solo para EE.UU., 0% cashback para usuarios EU/UK.`,
         intro: `La Coinbase Card está disponible en Europa, pero su programa de recompensas crypto está reservado a usuarios estadounidenses. En UE/UK, la tarjeta funciona como una simple tarjeta Visa débito sin cashback.`,
         outro: `Si buscas cashback en Europa, otras tarjetas como Crypto.com o Wirex son más adecuadas. La Coinbase Card sigue siendo útil para acceder fácilmente a tus fondos Coinbase.`,
@@ -1222,7 +1222,7 @@ export const BRAND_CONFIG: Record<string, BrandMeta> = {
         ],
       },
       it: {
-        title: `Carta Coinbase ${YEAR}, Disponibile in Europa (0% cashback) | TopCryptoCards`,
+        title: `Carte Coinbase ${YEAR}: Coinbase Card, costi, recensione e confronto | TopCryptoCards`,
         description: `Coinbase Card disponibile in Europa nel ${YEAR}. Attenzione: il programma premi è solo per gli USA, 0% cashback per utenti EU/UK.`,
         intro: `La Coinbase Card è disponibile in Europa, ma il suo programma premi crypto è riservato agli utenti americani. In UE/UK, la carta funziona come una semplice carta Visa di debito senza cashback.`,
         outro: `Se cerchi cashback in Europa, altre carte come Crypto.com o Wirex sono più adatte. La Coinbase Card rimane utile per accedere facilmente ai tuoi fondi Coinbase.`,
@@ -1250,7 +1250,7 @@ export const BRAND_CONFIG: Record<string, BrandMeta> = {
         ],
       },
       en: {
-        title: `Coinbase Card ${YEAR}, Available in Europe (0% cashback) | TopCryptoCards`,
+        title: `Coinbase Cards ${YEAR}: Coinbase Card, fees, review & comparison | TopCryptoCards`,
         description: `Coinbase Card available in Europe in ${YEAR}. Note: the rewards program is US-only, EU/UK users earn 0% cashback.`,
         intro: `The Coinbase Card is available in Europe, but its crypto rewards program is US-only. In the EU/UK, the card works as a standard Visa debit card with no cashback.`,
         outro: `If you're looking for cashback in Europe, other cards like Crypto.com or Wirex are better suited. The Coinbase Card remains useful for easy access to your Coinbase funds.`,
