@@ -1,0 +1,15 @@
+{
+  "_comment": "Récupération core update nov. 2026 (plan #1 dégraissage). Les fiches cartes avec trust_score < threshold ET absentes de 'curated' sont NOINDEX + exclues des sitemaps, pour concentrer l'autorité sur les pages à vraie valeur. 'curated' = cartes revues éditorialement / marques hub, gardées indexées même à trust bas. Partagé par src/pages/CardDetail.tsx (noindex) et scripts/gen-card-sitemaps.mjs (exclusion sitemap). Source de vérité unique — mettre à jour ici.",
+  "threshold": 40,
+  "curated": [
+    "bingx-card", "bingx-metal-card", "bingx-virtual-card",
+    "crypto-com-midnight-blue", "crypto-com-ruby-steel", "crypto-com-jade-green",
+    "crypto-com-royal-indigo", "crypto-com-frosted-rose", "crypto-com-icy-white", "crypto-com-obsidian",
+    "binance-card", "bybit-card", "okx-card", "coinbase-card", "nexo-card", "bitpanda-card",
+    "wirex-standard", "wirex-elite", "wirex-card", "ledger-cl-card", "ledger-card",
+    "revolut-metal", "revolut-crypto-card", "bleap-crypto-card", "plutus-card",
+    "gnosis-pay-card", "trade-republic-card", "deblock-card", "kraken-krak-card",
+    "metamask-card", "ether-fi-cash", "bitget-card", "kucard", "young-platform-card",
+    "bit2me-card", "brighty-card", "whitebit-nova"
+  ]
+}

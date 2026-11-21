@@ -17,12 +17,17 @@
  */
 
 import { createClient } from '@supabase/supabase-js';
-import { writeFileSync } from 'fs';
+import { writeFileSync, readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = join(__dirname, '..', 'public');
+// Récup. core update : on exclut les fiches minces (trust < seuil, non curatées) —
+// même règle que le noindex on-page (src/pages/CardDetail.tsx), source commune.
+const { threshold: THIN_THRESHOLD, curated: CURATED_LIST } =
+  JSON.parse(readFileSync(join(__dirname, 'curated-cards.json'), 'utf8'));
+const CURATED = new Set(CURATED_LIST);
 const BASE = 'https://topcryptocards.eu';
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -39,7 +44,7 @@ const LANGS = ['fr', 'be', 'de', 'at', 'es', 'it', 'en', 'pt'];
 async function main() {
   const { data, error } = await sb
     .from('cards')
-    .select('id, markets, status')
+    .select('id, markets, status, trust_score')
     .neq('status', 'discontinued');
   if (error) { console.error('Fetch error:', error.message); process.exit(1); }
 
@@ -47,12 +52,17 @@ async function main() {
   const byMarket = Object.fromEntries(LANGS.map(l => [l, []]));
   const marketsForSlug = new Map();
 
+  let thinExcluded = 0;
   for (const c of data || []) {
     const mk = Array.isArray(c.markets) ? c.markets.filter(m => LANGS.includes(m)) : [];
     if (mk.length === 0) continue; // carte sans marché → n'apparaît nulle part (évite les soft-404)
+    // Fiche mince (récup. core update) : trust bas + non curatée → noindex on-page,
+    // donc hors sitemap (ne pas soumettre à Google une URL qu'on noindexe).
+    if ((c.trust_score ?? 0) < THIN_THRESHOLD && !CURATED.has(c.id)) { thinExcluded++; continue; }
     marketsForSlug.set(c.id, mk);
     for (const m of mk) byMarket[m].push(c.id);
   }
+  console.log(`Fiches minces exclues (trust < ${THIN_THRESHOLD}, non curatées) : ${thinExcluded}`);
 
   let totalUrls = 0;
   for (const lang of LANGS) {
