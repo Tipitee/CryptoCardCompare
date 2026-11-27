@@ -256,7 +256,7 @@ export default function BlogPost() {
       dateModified: post.updated_at || post.created_at,
       inLanguage: post.lang ?? 'fr',
       ...(post.tags?.length ? { keywords: post.tags.join(', ') } : {}),
-      author: authorJsonLd('thomas', post.lang ?? lang) ?? { '@type': 'Organization', name: 'TopCryptoCards', url: 'https://topcryptocards.eu' },
+      author: authorJsonLd('tipitee', post.lang ?? lang) ?? { '@type': 'Organization', name: 'TopCryptoCards', url: 'https://topcryptocards.eu' },
       publisher: { '@type': 'Organization', name: 'TopCryptoCards', url: 'https://topcryptocards.eu', sameAs: ['https://x.com/cryptocards_eu'], logo: { '@type': 'ImageObject', url: 'https://topcryptocards.eu/logo.png', width: 200, height: 60 } },
     };
     document.getElementById('schema-article')?.remove();

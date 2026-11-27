@@ -4,6 +4,7 @@ import { ArrowLeft, CheckCircle, ChevronRight, XCircle, Star, ExternalLink, Shie
 import comparisonAllowlist from '../../scripts/comparison-allowlist.json';
 import { getReviewBySlug, getRelatedReviews } from '../data/cardReviews';
 import { getReviewI18n } from '../data/cardReviewsI18n';
+import { authorJsonLd, AUTHORS } from '../data/authors';
 import { useLanguage } from '../hooks/useLanguage';
 import { useLocalizedRoute } from '../hooks/useLocalizedRoute';
 import { useSeoMeta } from '../hooks/useSeoMeta';
@@ -471,7 +472,7 @@ export default function ReviewPage() {
       review: {
         '@type': 'Review',
         reviewRating: { '@type': 'Rating', ratingValue: review.globalRating, bestRating: 5, worstRating: 1 },
-        author: { '@type': 'Organization', name: 'TopCryptoCards' },
+        author: authorJsonLd('tipitee', dl) ?? { '@type': 'Organization', name: 'TopCryptoCards' },
         datePublished: review.updatedAt,
       },
     };
@@ -573,7 +574,8 @@ export default function ReviewPage() {
                 {review.cardName}, {l.reviewWord} {new Date(review.updatedAt).getFullYear()}
               </h1>
               <p className="text-slate-400 text-sm mb-4">
-                {l.updatedOn} {new Date(review.updatedAt).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long', year: 'numeric' })} · {l.network} {review.network}
+                {l.updatedOn} {new Date(review.updatedAt).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long', year: 'numeric' })} · {l.network} {review.network} · {({ fr: 'Testé par', de: 'Getestet von', es: 'Probado por', it: 'Testato da', en: 'Tested by', pt: 'Testado por' } as Record<string, string>)[dl] ?? 'Tested by'}{' '}
+                <a href={`https://topcryptocards.eu${AUTHORS.tipitee.urls[dl] ?? AUTHORS.tipitee.urls.en}`} rel="author" className="text-cyan-accent hover:underline">{AUTHORS.tipitee.name}</a>
               </p>
 
               <div className="flex items-center gap-4">
