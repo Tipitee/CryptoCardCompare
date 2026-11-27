@@ -246,4 +246,18 @@ Rends UNIQUEMENT le corps markdown mis à jour.`);
 }
 
 console.log(`Mode: ${MODE}${DRY ? ' (dry-run)' : ''} · modèle: ${MODEL}`);
-if (MODE === 'refresh') await runRefresh(); else await runNew();
+// PAUSE génération de nouveaux (récup. core update nov. 2026) : la production en
+// masse de nouveaux articles est le signal « scaled content » que l'update sanctionne.
+// Le cron 'new' tourne peut-être encore (fichier workflow non modifiable sans scope),
+// donc on neutralise ICI : mode new = no-op, sauf escape manuelle --force-new.
+// Le refresh de l'existant reste actif (sain). Lever la pause : retirer ce bloc.
+const FORCE_NEW = process.argv.includes('--force-new');
+if (MODE === 'refresh') {
+  await runRefresh();
+} else if (FORCE_NEW) {
+  console.log('⚠️ --force-new : génération d\'un nouvel article malgré la pause.');
+  await runNew();
+} else {
+  console.log('⏸️  Génération de NOUVEAUX articles EN PAUSE (récup. core update). Aucun article généré.');
+  console.log('   Pour forcer ponctuellement : node scripts/auto-article.mjs --mode new --force-new');
+}
