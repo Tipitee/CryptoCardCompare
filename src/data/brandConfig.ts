@@ -1440,8 +1440,8 @@ export const BRAND_CONFIG: Record<string, BrandMeta> = {
     seo: {
       fr: {
         title: `Cartes Kraken ${YEAR} : Krak Card, frais, cashback & comparatif | TopCryptoCards`,
-        description: `Avis Krak Card (Kraken) ${YEAR} : 1% cashback en cash (EUR/GBP), sans token propriétaire, sans frais annuels. Disponible en EU et UK. Verdict indépendant ✓`,
-        intro: `Krak est la carte Visa de Kraken, l'une des plus anciennes exchanges crypto fondées en 2011. Elle offre 1% de cashback en cash (EUR ou GBP), sans token propriétaire.`,
+        description: `Avis Krak Card (Kraken) ${YEAR} : jusqu'à 2% de cashback par paliers (crypto ou cash), sans token propriétaire, sans frais annuels. Disponible en EU et UK. Verdict indépendant ✓`,
+        intro: `Krak est la carte de Kraken, l'un des plus anciens exchanges crypto fondés en 2011. Elle offre jusqu'à 2% de cashback par paliers selon votre solde (versé en crypto ou en cash), sans token propriétaire ni staking.`,
         outro: `La Krak Card est idéale pour ceux qui préfèrent un cashback simple en cash plutôt qu'en token propriétaire. Disponible en UE et UK.`,
         rating: 3.8,
         pros: [
@@ -1453,14 +1453,14 @@ export const BRAND_CONFIG: Record<string, BrandMeta> = {
           'Sécurité reconnue de l\'exchange Kraken',
         ],
         cons: [
-          'Cashback limité à 1%, parmi les plus faibles du marché',
+          'Cashback par paliers : 0% à l\'entrée, le 2% exige un solde élevé',
           'Fonctionnalités encore limitées comparées aux cartes crypto natives',
           'Interface moins moderne que Revolut ou Deblock',
           'Disponibilité géographique restreinte (EU et UK uniquement)',
           'Programme de récompenses en développement',
         ],
         faq: [
-          { q: 'Comment fonctionne le cashback de la carte Krak ?', a: 'Le cashback est de 1% sur tous les achats, versé directement en EUR ou GBP sur votre compte. Contrairement à la plupart des cartes crypto, il n\'est pas versé en token propriétaire.' },
+          { q: 'Comment fonctionne le cashback de la carte Krak ?', a: 'Le cashback va jusqu\'à 2%, par paliers selon votre solde (Assets on Platform) : 0% au palier d\'entrée, 2% seulement avec un solde élevé — la plupart des utilisateurs restent à 0-1%. Il est versé en crypto (BTC) ou en cash, sans token propriétaire. L\'ancien 1% fixe était une promo terminée le 31 mars 2026.' },
           { q: 'La carte Krak est-elle disponible en France ?', a: 'Oui, la carte Krak est disponible en France et dans l\'UE, ainsi qu\'au Royaume-Uni. Un compte Kraken vérifié est requis.' },
           { q: 'Quelle est la différence entre Krak et les autres cartes crypto ?', a: 'La carte Krak se distingue par son cashback en cash (pas de token), sa disponibilité en UK et la réputation de sécurité de Kraken, l\'un des exchanges les plus fiables depuis 2011.' },
           { q: 'Faut-il avoir un compte Kraken pour utiliser la carte Krak ?', a: 'Oui, la carte Krak est directement liée à votre compte Kraken. Les paiements débitent depuis votre solde Kraken.' },
@@ -1552,8 +1552,8 @@ export const BRAND_CONFIG: Record<string, BrandMeta> = {
       },
       en: {
         title: `Kraken Cards ${YEAR}: Krak Card review, fees & cashback | TopCryptoCards`,
-        description: `Krak Card review ${YEAR}: 1% cash cashback in EUR/GBP, no proprietary token, no annual fee. Available in EU & UK. Pros, cons & independent verdict ✓`,
-        intro: `Krak is Kraken's Visa card, from one of the oldest crypto exchanges founded in 2011. It offers 1% cashback in cash (EUR or GBP), with no proprietary token required.`,
+        description: `Krak Card review ${YEAR}: up to 2% tiered cashback (crypto or cash), no proprietary token, no annual fee. Available in EU & UK. Pros, cons & independent verdict ✓`,
+        intro: `Krak is Kraken's card, from one of the oldest crypto exchanges founded in 2011. It offers up to 2% tiered cashback based on your balance (paid in crypto or cash), with no proprietary token and no staking.`,
         outro: `The Krak Card is ideal for those who prefer simple cash cashback over proprietary tokens. Available across the EU and UK.`,
         rating: 3.8,
         pros: [
@@ -1565,14 +1565,14 @@ export const BRAND_CONFIG: Record<string, BrandMeta> = {
           'Recognized security track record of Kraken exchange',
         ],
         cons: [
-          'Cashback limited to 1%, among the lowest on the market',
+          'Tiered cashback: 0% at entry, 2% only with a large balance',
           'Features still limited compared to native crypto cards',
           'Less modern interface than Revolut or Deblock',
           'Geographic availability restricted (EU and UK only)',
           'Rewards program still in development',
         ],
         faq: [
-          { q: 'How does Krak Card cashback work?', a: 'Cashback is 1% on all purchases, paid directly in EUR or GBP to your account. Unlike most crypto cards, it\'s not paid in a proprietary token.' },
+          { q: 'How does Krak Card cashback work?', a: 'Cashback goes up to 2%, in tiers based on your balance (Assets on Platform): 0% at the entry tier, 2% only with a large balance — most users stay at 0-1%. It is paid in crypto (BTC) or cash, with no proprietary token. The old flat 1% was a launch promotion that ended on 31 March 2026.' },
           { q: 'Is the Krak Card available in Europe?', a: 'Yes, the Krak Card is available in France, Germany, Spain, Italy and the EU, as well as the UK. A verified Kraken account is required.' },
           { q: 'What distinguishes Krak from other crypto cards?', a: 'The Krak Card stands out for its cash cashback (no token), UK availability, and Kraken\'s security reputation, one of the most trusted exchanges since 2011.' },
           { q: 'Do I need a Kraken account for the Krak Card?', a: 'Yes, the Krak Card is directly linked to your Kraken account. Payments are debited from your Kraken balance.' },

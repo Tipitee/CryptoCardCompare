@@ -2394,16 +2394,16 @@ export const REVIEW_I18N: Record<string, CardReviewI18n> = {
       "Weniger Token unterstützt als einige Konkurrenten",
       "Vollständiges KYC erforderlich"
     ],
-    "verdict": "Die Kraken-Karte ist die beste Wahl für Nutzer, die Sicherheit und Zuverlässigkeit eines bewährten Exchanges bevorzugen. Kraken hat seit seiner Gründung 2011 keinen großen Hack erlitten und ist damit der sicherste Akteur der Branche. Das Cashback von 1% ist moderat, aber ohne Staking-Anforderung.",
+    "verdict": "Die Kraken-Karte ist die beste Wahl für Nutzer, die Sicherheit und Zuverlässigkeit eines bewährten Exchanges bevorzugen. Kraken hat seit seiner Gründung 2011 keinen großen Hack erlitten und ist damit der sicherste Akteur der Branche. Das Cashback reicht bis 2%, aber gestaffelt nach Guthaben (die meisten Nutzer bleiben bei 0-1%); dafür ohne Staking und ohne eigenen Token.",
     "sections": {
       "presentation": "**Kraken** ist einer der ältesten Krypto-Exchanges (gegründet 2011 in San Francisco) und bleibt eine der wenigen großen Plattformen, die noch nie einen großen Hack erlitten hat. Die **Krak Card** ist die offizielle Visa-Karte von Kraken und in Europa verfügbar. **Krak Card vs Kraken-Karte — der Unterschied? Keiner: Es ist dasselbe Produkt.** « Krak » ist lediglich der Markenname von Kraken für seine Karte. Wer « Krak Card vs Kraken Karte » vergleicht, sieht also ein und dieselbe Visa.",
-      "cashback": "Das Cashback beträgt **1%** auf alle Zahlungen, gutgeschrieben in der **Krypto Ihrer Wahl** aus den auf Kraken verfügbaren Assets (BTC, ETH, SOL, XRP, USDC, etc.). Kein Staking oder Mindesthaltung von Token erforderlich. Das ist der Hauptvorteil: Jeder Einkauf bringt automatisch Krypto.",
+      "cashback": "Das Cashback reicht **bis zu 2%**, aber **gestaffelt nach Guthaben** (Assets on Platform über Krak, Kraken und Kraken Pro): Es startet bei **0%** in der Einstiegsstufe und erreicht 2% erst bei hohem Guthaben — die meisten Nutzer liegen zwischen **0 und 1%**. Ausgezahlt in der **Krypto Ihrer Wahl (BTC) oder in bar**, **ohne Staking** und ohne eigenen Token. Hinweis: Das frühere feste **1% war eine Einführungsaktion, beendet am 31. März 2026**. (Nicht zu verwechseln mit der separaten **Krak Credit Card**, bis zu 4%, nur in den USA, auf Warteliste, mit Krakpass-Abo.)",
       "frais": "**Ist die Krak Karte kostenlos? Ja — sie ist völlig kostenlos:** keine Jahresgebühr, keine Kartengebühr und **keine Fremdwährungsgebühren**. Die **Krak Card funktioniert international**, weltweit überall dort akzeptiert, wo Visa gilt. Kraken erhebt lediglich die üblichen Trading-Gebühren auf dem Exchange selbst.",
       "securite": "Kraken ist **der sicherste Exchange der Branche**: gegründet 2011, hat es nie einen großen Hack erlitten. Die Plattform ist in den USA (FinCEN), im Vereinigten Königreich (FCA) und in Europa (BaFin, AMF) reguliert.",
       "experience": "Die Kraken Pro-App gehört zu den am besten bewerteten der Branche für fortgeschrittene Trader. Die Kartenverwaltung ist direkt in die Kraken-App integriert. Kompatibel mit **Apple Pay** und **Google Pay**. Der Kraken-Kundensupport ist 24/7 verfügbar."
     },
-    "metaTitle": "Kraken Krak Card Test 2026: Ehrliches Fazit, 1% Cashback & Gebühren",
-    "metaDescription": "Kraken Krak Card Test 2026: Kostenlose Visa-Karte mit 1% Krypto-Cashback ohne Staking. Sicherster Exchange seit 2011. Verfügbar in Frankreich und EU."
+    "metaTitle": "Kraken Krak Card Test 2026: bis zu 2% Cashback, ohne Staking",
+    "metaDescription": "Kraken Krak Card Test 2026: kostenlose Karte, bis zu 2% gestaffeltes Cashback (Krypto oder bar), ohne Staking. Sicherster Exchange seit 2011. In DE und EU verfügbar."
   },
   "kraken-card__es": {
     "badge": "Exchange US seguro",
@@ -2430,16 +2430,16 @@ export const REVIEW_I18N: Record<string, CardReviewI18n> = {
       "Menos tokens soportados que algunos competidores",
       "KYC completo requerido"
     ],
-    "verdict": "La tarjeta Kraken es la mejor opción para usuarios que priorizan la seguridad y confiabilidad de un exchange probado. Kraken nunca ha sufrido un hack importante desde su creación en 2011, lo que la convierte en el actor más seguro del sector. El cashback de 1% es modesto pero sin staking.",
+    "verdict": "La tarjeta Kraken es la mejor opción para usuarios que priorizan la seguridad y confiabilidad de un exchange probado. Kraken nunca ha sufrido un hack importante desde su creación en 2011, lo que la convierte en el actor más seguro del sector. El cashback llega hasta el 2%, pero por niveles según el saldo (la mayoría de usuarios se queda en 0-1%); a cambio, sin staking ni token propio.",
     "sections": {
       "presentation": "**Kraken** es uno de los exchanges cripto más antiguos (fundado en 2011 en San Francisco) y sigue siendo una de las pocas grandes plataformas que nunca ha sufrido un hack importante. La tarjeta **Krak Card** es la tarjeta Visa oficial de Kraken, disponible en Europa.",
-      "cashback": "El cashback es de **1%** en todos los pagos, acreditado en la **cripto de tu elección** entre los activos disponibles en Kraken (BTC, ETH, SOL, XRP, USDC, etc.). No se requiere staking ni tenencia mínima de tokens.",
+      "cashback": "El cashback llega **hasta el 2%**, pero por **niveles según tu saldo** (Assets on Platform en Krak, Kraken y Kraken Pro): empieza en **0%** en el nivel de entrada y solo alcanza el 2% con un saldo alto — la mayoría se queda entre **0 y 1%**. Se paga en la **cripto de tu elección (BTC) o en efectivo**, **sin staking** ni token propio. Nota: el **1% fijo anterior era una promoción de lanzamiento, finalizada el 31 de marzo de 2026**. (No confundir con la **Krak Credit Card**, hasta 4%, solo EE. UU., en lista de espera y con suscripción Krakpass.)",
       "frais": "La tarjeta Krak es **completamente gratuita**: sin comisiones anuales, sin comisiones de tarjeta. Las comisiones de cambio en monedas extranjeras son nulas. Kraken aplica comisiones de trading estándar en el exchange.",
       "securite": "Kraken es **el exchange más seguro del sector**: fundado en 2011, nunca ha sufrido un hack importante. La plataforma está regulada en Estados Unidos (FinCEN), Reino Unido (FCA) y Europa (BaFin, AMF).",
       "experience": "La aplicación Kraken Pro es una de las mejor valoradas del sector para traders avanzados. La gestión de la tarjeta está integrada directamente en la app Kraken. Compatible con **Apple Pay** y **Google Pay**. El soporte al cliente de Kraken está disponible 24/7."
     },
-    "metaTitle": "Opinión Kraken Krak Card 2026: Veredicto Honesto, 1% Cashback y Comisiones",
-    "metaDescription": "Opinión completa Kraken Krak Card 2026: tarjeta Visa gratuita con cashback 1% en cripto a elegir, sin staking. El exchange más seguro desde 2011. Disponible en Francia y UE."
+    "metaTitle": "Opinión Kraken Krak Card 2026: hasta 2% cashback, sin staking",
+    "metaDescription": "Opinión completa Kraken Krak Card 2026: tarjeta gratuita, hasta 2% de cashback por niveles (cripto o efectivo), sin staking. El exchange más seguro desde 2011. En España y UE."
   },
   "kraken-card__it": {
     "badge": "Exchange US sicuro",
@@ -2466,16 +2466,16 @@ export const REVIEW_I18N: Record<string, CardReviewI18n> = {
       "Meno token supportati rispetto ad alcuni competitor",
       "KYC completo richiesto"
     ],
-    "verdict": "La carta Kraken è la scelta migliore per gli utenti che privilegiano la sicurezza e l'affidabilità di un exchange collaudato. Kraken non ha mai subito un hack maggiore dalla sua creazione nel 2011, rendendola l'attore più sicuro del settore. Il cashback dell'1% è modesto ma senza staking.",
+    "verdict": "La carta Kraken è la scelta migliore per gli utenti che privilegiano la sicurezza e l'affidabilità di un exchange collaudato. Kraken non ha mai subito un hack maggiore dalla sua creazione nel 2011, rendendola l'attore più sicuro del settore. Il cashback arriva fino al 2%, ma a livelli in base al saldo (la maggior parte degli utenti resta allo 0-1%); in cambio, nessuno staking né token proprietario.",
     "sections": {
       "presentation": "**Kraken** è uno dei più antichi exchange crypto (fondato nel 2011 a San Francisco), e rimane una delle sole grandi piattaforme a non aver mai subito un hack maggiore. La carta **Krak Card** è la carta Visa ufficiale di Kraken, disponibile in Europa.",
-      "cashback": "Il cashback è dell'**1%** su tutti i pagamenti, accreditato nella **crypto di tua scelta** tra gli asset disponibili su Kraken (BTC, ETH, SOL, XRP, USDC, ecc.). Non è richiesto nessuno staking né detenzione minima di token.",
+      "cashback": "Il cashback arriva **fino al 2%**, ma a **livelli in base al saldo** (Assets on Platform su Krak, Kraken e Kraken Pro): parte da **0%** al livello d'ingresso e raggiunge il 2% solo con un saldo elevato — la maggior parte degli utenti resta tra **0 e 1%**. Viene pagato nella **crypto di tua scelta (BTC) o in contanti**, **senza staking** né token proprietario. Nota: il precedente **1% fisso era una promozione di lancio, terminata il 31 marzo 2026**. (Da non confondere con la **Krak Credit Card**, fino al 4%, solo USA, in lista d'attesa e con abbonamento Krakpass.)",
       "frais": "La Krak Card è **completamente gratuita**: nessuna commissione annuale, nessuna commissione sulla carta. Le commissioni di cambio in valute estere sono zero. Kraken applica le consuete commissioni di trading sull'exchange.",
       "securite": "Kraken è **l'exchange più sicuro del settore**: fondato nel 2011, non ha mai subito un hack maggiore. La piattaforma è regolamentata negli Stati Uniti (FinCEN), nel Regno Unito (FCA), e in Europa (BaFin, AMF).",
       "experience": "L'app Kraken Pro è tra le meglio valutate del settore per i trader avanzati. La gestione della carta è integrata direttamente nell'app Kraken. Compatibile con **Apple Pay** e **Google Pay**. Il supporto clienti Kraken è disponibile 24/7."
     },
-    "metaTitle": "Kraken Krak Card Opinioni 2026: Verdetto Onesto, 1% Cashback e Costi",
-    "metaDescription": "Opinioni Kraken Krak Card 2026: carta Visa gratuita con cashback 1% in crypto, senza staking. L'exchange più sicuro dal 2011. Disponibile in Francia e UE."
+    "metaTitle": "Kraken Krak Card Opinioni 2026: fino al 2% cashback, senza staking",
+    "metaDescription": "Opinioni Kraken Krak Card 2026: carta gratuita, fino al 2% di cashback a livelli (crypto o contanti), senza staking. L'exchange più sicuro dal 2011. In IT e UE."
   },
   "kraken-card__en": {
     "badge": "Secure US Exchange",
@@ -2502,16 +2502,16 @@ export const REVIEW_I18N: Record<string, CardReviewI18n> = {
       "Fewer tokens supported than some competitors",
       "Full KYC required"
     ],
-    "verdict": "Kraken Card is the best choice for users who prioritize security and reliability from a proven exchange. Kraken has never suffered a major hack since its founding in 2011, making it the safest player in the sector. The 1% cashback is modest but requires no staking.",
+    "verdict": "Kraken Card is the best choice for users who prioritize security and reliability from a proven exchange. Kraken has never suffered a major hack since its founding in 2011, making it the safest player in the sector. Cashback goes up to 2%, but in tiers based on your balance (most users stay at 0-1%); in return there is no staking and no proprietary token.",
     "sections": {
       "presentation": "**Kraken** is one of the oldest crypto exchanges (founded in 2011 in San Francisco) and remains one of the only major platforms to have never suffered a major hack. The **Krak Card** is Kraken's official Visa card, available in Europe. **Krak Card vs Kraken card — what's the difference? There is none: they are the same product.** « Krak » is simply Kraken's brand name for its card, so if you're comparing « Krak card vs Kraken card » you're looking at one and the same Visa. Compared with a bank card like N26, the Krak card adds crypto cashback and lets you spend directly from your Kraken balance.",
-      "cashback": "Cashback is **1%** on all payments, credited in the **crypto of your choice** from the assets available on Kraken (BTC, ETH, SOL, XRP, USDC, etc.). No staking or minimum token holding is required. This is the main benefit of the card: every purchase earns crypto automatically.",
-      "frais": "**Is the Krak card free? Yes — it is completely free:** no annual fee, no card fee, and **no foreign transaction fees**. The **Krak card works internationally**, accepted worldwide anywhere Visa is. Kraken applies only its standard trading fees on the exchange itself.",
+      "cashback": "Cashback goes **up to 2%**, but in **tiers based on your balance** (Assets on Platform across Krak, Kraken and Kraken Pro): it starts at **0%** at the entry tier and only reaches 2% with a large balance — most users land between **0 and 1%**. It is paid in the **crypto of your choice (BTC) or in cash**, with **no staking** and no proprietary token. Note: the flat **1% you may have seen was a launch promotion that ended on 31 March 2026**. (Not to be confused with the separate **Krak Credit Card**, up to 4%, which is US-only, waitlisted, and requires a Krakpass subscription.)",
+      "frais": "**Is the Krak card free? Yes — no annual fee and no card fee.** However, **foreign-exchange fees may apply** on spending in a foreign currency (a variable spread), depending on your region — check the in-app fee schedule rather than assuming zero. The **Krak card works internationally** wherever its card network is accepted. Kraken applies only its standard trading fees on the exchange itself.",
       "securite": "Kraken is **the most secure exchange in the sector**: founded in 2011, it has never suffered a major hack. The platform is regulated in the United States (FinCEN), United Kingdom (FCA), and Europe (BaFin, AMF).",
       "experience": "Kraken Pro app is among the highest-rated in the sector for advanced traders. Card management is integrated directly into the Kraken app. Compatible with **Apple Pay** and **Google Pay**. Kraken customer support is available 24/7."
     },
-    "metaTitle": "Kraken Krak Card Review 2026: Honest Verdict, 1% Cashback & Fees",
-    "metaDescription": "Complete Kraken Krak Card 2026 review: free Visa card with 1% cashback in crypto, no staking required. Safest crypto exchange since 2011."
+    "metaTitle": "Kraken Krak Card Review 2026: Up to 2% Cashback, No Staking",
+    "metaDescription": "Complete Kraken Krak Card 2026 review: free card, up to 2% tiered cashback (crypto or cash), no staking. Safest crypto exchange since 2011. Available in the UK & EU."
   },
   "metamask-card__de": {
     "badge": "Web3 nativ",
@@ -3917,16 +3917,16 @@ export const REVIEW_I18N: Record<string, CardReviewI18n> = {
       "Menos tokens suportados que alguns concorrentes",
       "KYC completo obrigatório"
     ],
-    "verdict": "O cartão Kraken é a melhor escolha para utilizadores que priorizam segurança e fiabilidade de um exchange comprovado. Kraken nunca sofreu nenhum hack importante desde a sua criação em 2011, tornando-o o actor mais seguro do sector. O cashback de 1% é modesto mas sem staking.",
+    "verdict": "O cartão Kraken é a melhor escolha para utilizadores que priorizam segurança e fiabilidade de um exchange comprovado. Kraken nunca sofreu nenhum hack importante desde a sua criação em 2011, tornando-o o actor mais seguro do sector. O cashback vai até 2%, mas por níveis consoante o saldo (a maioria dos utilizadores fica nos 0-1%); em troca, sem staking nem token próprio.",
     "sections": {
       "presentation": "**Kraken** é um dos exchanges cripto mais antigos (fundado em 2011 em San Francisco) e permanece uma das poucas grandes plataformas que nunca sofreu um hack importante. O cartão **Krak Card** é o cartão Visa oficial da Kraken, disponível na Europa.",
-      "cashback": "O cashback é de **1%** em todos os pagamentos, creditado na **cripto da tua escolha** entre os activos disponíveis no Kraken (BTC, ETH, SOL, XRP, USDC, etc.). Nenhum staking nem detenção mínima de token é necessária.",
-      "frais": "O cartão Krak é **completamente grátis**: nenhuma taxa anual, nenhuma taxa de cartão. As taxas de câmbio em moedas estrangeiras são nulas. Kraken aplica taxas de negociação habituais no exchange.",
+      "cashback": "O cashback vai **até 2%**, mas por **níveis consoante o saldo** (Assets on Platform em Krak, Kraken e Kraken Pro): começa em **0%** no nível de entrada e só chega a 2% com saldo elevado — a maioria fica entre **0 e 1%**. É pago na **cripto à tua escolha (BTC) ou em dinheiro**, **sem staking** nem token próprio. Nota: o **1% fixo anterior era uma promoção de lançamento, terminada a 31 de março de 2026**. (Não confundir com a **Krak Credit Card**, até 4%, apenas EUA, em lista de espera e com subscrição Krakpass.)",
+      "frais": "O cartão Krak não tem **nenhuma taxa anual nem mensal**. No entanto, **podem aplicar-se taxas de câmbio (FX)** nas despesas em moeda estrangeira (spread variável), consoante a região — verifica a tabela de preços na app. A Kraken aplica as suas taxas de negociação habituais no exchange.",
       "securite": "Kraken é **o exchange mais seguro do sector**: fundado em 2011, nunca sofreu um hack importante. A plataforma é regulada nos Estados Unidos (FinCEN), no Reino Unido (FCA) e na Europa (BaFin, AMF).",
       "experience": "A aplicação Kraken Pro é uma das mais bem avaliadas do sector para traders avançados. A gestão do cartão está integrada directamente na app Kraken. Compatível com **Apple Pay** e **Google Pay**. O suporte ao cliente Kraken está disponível 24h/24."
     },
-    "metaTitle": "Kraken Krak Card Análise 2026: Veredicto Honesto, 1% Cashback e Taxas",
-    "metaDescription": "Análise Kraken Krak Card 2026: cartão Visa grátis com cashback 1% em cripto à escolha, sem staking. Exchange mais seguro desde 2011."
+    "metaTitle": "Kraken Krak Card Análise 2026: até 2% cashback, sem staking",
+    "metaDescription": "Análise Kraken Krak Card 2026: cartão grátis, até 2% de cashback por níveis (cripto ou dinheiro), sem staking. Exchange mais seguro desde 2011. Em PT e UE."
   },
   "metamask-card__pt": {
     "badge": "Nativa Web3",
