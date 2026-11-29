@@ -34,6 +34,9 @@ const checks = [
   { hard: true,  name: 'Au moins un lien interne (money page)', pass: /\]\(\/(fr|be|de|at|es|it|en|pt)\//.test(md), detail: (md.match(/\]\(\/(fr|be|de|at|es|it|en|pt)\//g) || []).length + ' liens internes' },
   { hard: false, name: 'Donnée datée (vérifié/mis à jour/2026)', pass: /vérifié|mis à jour|aktualisiert|actualizado|aggiornato|updated|202\d/i.test(md), detail: /vérifié|mis à jour|aktualisiert|actualizado|aggiornato|updated|202\d/i.test(md) ? 'fraîcheur signalée' : 'aucune date' },
   { hard: false, name: 'Pas de remplissage IA générique', pass: !/(dans le monde en constante évolution|à l['’]ère du numérique|in today['’]s digital|paysage numérique)/i.test(md), detail: 'aucun cliché détecté' },
+  // Le score de confiance est calculé en direct (computeTrustScore) et affiché par le
+  // badge : ne JAMAIS le figer dans la prose, sinon il dérive (ex. badge 84 vs texte 74).
+  { hard: true,  name: 'Pas de score /100 figé dans le texte', pass: !/\b\d{1,3}\s*\/\s*100\b/.test(md), detail: (md.match(/\b\d{1,3}\s*\/\s*100\b/g) || []).join(', ') || 'aucun score figé' },
 ];
 
 const hardFails = checks.filter(c => c.hard && !c.pass);
