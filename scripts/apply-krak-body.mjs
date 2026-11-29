@@ -25,7 +25,8 @@ const sb = createClient(
 const SHOW = process.argv.includes('--show');
 const APPLY = process.argv.includes('--apply');
 const VERIFY = process.argv.includes('--verify');
-const DRY = process.argv.includes('--dry-run') || (!SHOW && !APPLY && !VERIFY);
+const CONTEXT = process.argv.includes('--context');
+const DRY = process.argv.includes('--dry-run') || (!SHOW && !APPLY && !VERIFY && !CONTEXT);
 const CARD_ID = 'kraken-krak-card';
 const FAQ_MARKER = 'data-krak-faq="v1"'; // sentinelle d'idempotence
 
@@ -177,6 +178,20 @@ function faqHtml(lang) {
       const e = (row.excerpt || '').match(/100[\s  ]*%/gi) || [];
       const faq = (row.content || '').includes(FAQ_MARKER);
       console.log(`[${row.lang}] « 100% » restants → content: ${c.length}, excerpt: ${e.length} | FAQ: ${faq ? 'OUI' : 'NON'}`);
+      continue;
+    }
+    if (CONTEXT) {
+      const txt = row.content || ''; const re = /100[\s  ]*%/gi; let m;
+      const seen = new Set();
+      console.log(`\n═════ [${row.lang}] ${row.id} ═════`);
+      while ((m = re.exec(txt))) {
+        const start = Math.max(txt.lastIndexOf('<p', m.index), txt.lastIndexOf('<li', m.index), txt.lastIndexOf('<h2', m.index), txt.lastIndexOf('<h3', m.index));
+        const ends = ['</p>', '</li>', '</h2>', '</h3>'].map(t => { const j = txt.indexOf(t, m.index); return j < 0 ? Infinity : j + t.length; });
+        const end = Math.min(...ends);
+        const key = start + ':' + end;
+        if (seen.has(key)) continue; seen.add(key);
+        console.log(`\n  ▸ ${txt.slice(start < 0 ? 0 : start, end === Infinity ? m.index + 120 : end).replace(/\s+/g, ' ').trim()}`);
+      }
       continue;
     }
     let content = row.content || '';
