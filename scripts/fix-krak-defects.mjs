@@ -32,9 +32,11 @@ const FIX = {
   fr: [
     ['annonce un <strong>un cashback', 'annonce un <strong>cashback'],          // « un » dupliqué
     ['(crypto ou cash). Avant', '(crypto ou cash)</strong>. Avant'],            // ferme le <strong> (stoppe la cascade gras)
-    ['jusqu’à2', 'jusqu’à 2'],                                         // espace mangé (Avantages)
+    ['jusqu’à2', 'jusqu’à 2'],                                         // espace mangé (apostrophe courbe)
+    ["jusqu'à2", "jusqu'à 2"],                                                  // espace mangé (apostrophe droite)
     ['chiffre de2', 'chiffre de 2'],                                            // espace mangé (verdict)
-    ['confiance de élevé sur notre grille', 'confiance élevé sur notre grille'],// artefact strip de score
+    ['confiance de élevé sur notre grille', 'confiance élevé sur notre grille'],// artefact strip (sans <strong>)
+    ['confiance de <strong>élevé</strong>', 'confiance <strong>élevé</strong>'],// artefact strip (avec <strong>)
     ['Score de confiance modéré (élevé) :', 'Score de confiance modéré :'],     // « modéré (élevé) » contradictoire
   ],
   de: [
@@ -47,7 +49,8 @@ const FIX = {
   ],
   it: [
     ['Score di fiducia moderato (alto):', 'Score di fiducia moderato:'],        // « moderato (alto) » contradictoire
-    ['score di fiducia di alto, si tratta', 'score di fiducia elevato, si tratta'],
+    ['score di fiducia di alto, si tratta', 'score di fiducia elevato, si tratta'], // sans <strong>
+    ['di fiducia di <strong>alto</strong>', 'di fiducia <strong>elevato</strong>'], // avec <strong>
   ],
 };
 const lg = l => (l === 'be' ? 'fr' : l === 'at' ? 'de' : l);
