@@ -226,8 +226,16 @@ const URLS = [
 // Default: the curated list above. With --from-sitemaps: every canonical <loc>
 // from public/sitemap-*.xml (no-slash URLs → never pings a trailing-slash dup).
 // Useful to force a broad recrawl after site-wide title/schema changes.
+// --filter=<substr> : ne garde que les URLs de sitemap contenant <substr> (insensible
+// à la casse). Implique la lecture des sitemaps. Ex : --filter=krak pour re-crawler
+// toutes les surfaces Krak après un correctif ciblé.
+function filterArg() {
+  const a = process.argv.find(x => x.startsWith('--filter='));
+  return a ? a.slice('--filter='.length).toLowerCase() : null;
+}
 async function collectUrls() {
-  if (!process.argv.includes('--from-sitemaps')) return URLS;
+  const filter = filterArg();
+  if (!process.argv.includes('--from-sitemaps') && !filter) return URLS;
   const { readdirSync, readFileSync } = await import('node:fs');
   const dir = 'public';
   const files = readdirSync(dir).filter(f => /^sitemap.*\.xml$/.test(f));
@@ -237,11 +245,12 @@ async function collectUrls() {
     for (const m of xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
       const u = m[1].trim();
       if (u.endsWith('.xml')) continue;           // skip nested sitemap indexes
+      if (filter && !u.toLowerCase().includes(filter)) continue;
       set.add(u.replace(/\/$/, u.endsWith('.eu/') ? '/' : '')); // strip trailing slash (keep bare host)
     }
   }
   const urls = [...set];
-  console.log(`IndexNow — ${urls.length} URLs collectées depuis ${files.length} sitemap(s).`);
+  console.log(`IndexNow — ${urls.length} URLs collectées depuis ${files.length} sitemap(s)${filter ? ` (filtre « ${filter} »)` : ''}.`);
   return urls;
 }
 
