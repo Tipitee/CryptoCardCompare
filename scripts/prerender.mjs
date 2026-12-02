@@ -258,6 +258,20 @@ await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
 await browser.close();
 server.close();
 
+// ── Trim noindex URLs from the deployed sitemaps ───────────────────────────
+// be/at duplicate-market pages, non-allowlisted comparisons, thin blog, etc. are
+// noindex. Listing them in the sitemap is a contradictory signal ("crawl this" +
+// "don't index this") that feeds GSC "Duplicate, Google chose different canonical
+// than user". The de-indexing phase is over, so we now prune noindex URLs from
+// the dist/ sitemaps after prerender and before deploy. Deterministic (reads each
+// prerendered page's robots meta); never fails the build.
+try {
+  const { execSync } = await import('node:child_process');
+  execSync('node scripts/prune-noindex-from-sitemaps.mjs', { stdio: 'inherit' });
+} catch (e) {
+  console.warn(`::warning::sitemap noindex prune skipped: ${e?.message || e}`);
+}
+
 // public/_redirects already ships with the real-404 catch-all and all
 // required SPA rules — vite build copies it to dist/_redirects automatically.
 // No dynamic overwrite needed here.
