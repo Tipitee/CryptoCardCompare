@@ -256,7 +256,7 @@ export default function CryptoPage() {
                       <div className="text-xs text-slate-400">{card.issuer}</div>
                       {(card.cashback_premium || card.cashback_base) > 0 && (
                         <div className="text-xs text-cyan-accent mt-0.5">
-                          {((card.cashback_premium || card.cashback_base) * 100).toFixed(1)}% cashback
+                          {(card.cashback_premium || card.cashback_base).toFixed(1)}% cashback
                         </div>
                       )}
                     </div>
