@@ -37,7 +37,7 @@ function fix(text, lang) {
   const out = text.replace(/(?<![\d.,])(\d{2,4}(?:[.,]\d+)?)(\s*)%/g, (m, numStr, sp, off) => {
     const val = parseFloat(numStr.replace(',', '.'));
     if (!(val >= 50)) return m;                         // < 50 % = déjà correct ou non concerné
-    const win = text.slice(Math.max(0, off - 25), off + m.length + 12);
+    const win = text.slice(Math.max(0, off - 30), off + m.length + 30);
     if (!CB.test(win)) return m;                        // pas un cashback → on ne touche pas
     n++;
     return `${fmt(val / 100, lang)}${sp}%`;             // conserve l'espace d'origine avant %
