@@ -1,0 +1,68 @@
+#!/usr/bin/env node
+/**
+ * fix-meta-cashback-x100.mjs — corrige les cashback ×100 figés dans les metas de
+ * card_articles (ex. « cashback base 100% », « jusqu'à 800% », « 1000% », « base 50% »).
+ * Même bug que CryptoPage : la valeur affichée = taux réel × 100. On divise par 100.
+ *
+ * Sûr : ne touche QU'aux pourcentages ≥ 50 % situés dans un CONTEXTE cashback
+ * (mot-clé cashback/base/Basis/WBT/interessi… dans une fenêtre de ±25 car.). Aucun
+ * cashback réel n'atteint 50 %, donc les taux déjà corrects (2 %, 1 %…) ne bougent pas.
+ * Les prix (179,88 €) et « 0 % » ne sont jamais touchés.
+ *
+ *   set -a && source .env && set +a
+ *   SUPABASE_SERVICE_KEY=$SUPABASE_SERVICE_ROLE_KEY node scripts/fix-meta-cashback-x100.mjs --dry-run
+ *   ... node scripts/fix-meta-cashback-x100.mjs --apply
+ */
+import { createClient } from '@supabase/supabase-js';
+const sb = createClient(
+  process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY,
+);
+const APPLY = process.argv.includes('--apply');
+const CB = /cashback|basis|base|interess|interest|aktien|etf|wbt|récompense|reward|prämie|premi/i;
+
+// Formate un nombre dans la langue (séparateur décimal), sans décimale inutile.
+function fmt(n, lang) {
+  const s = Number.isInteger(n) ? String(n) : String(+n.toFixed(2));
+  const comma = lang !== 'en'; // en = point, autres = virgule
+  return comma ? s.replace('.', ',') : s;
+}
+
+function fix(text, lang) {
+  if (!text) return { out: text, n: 0 };
+  let n = 0;
+  const out = text.replace(/(\d{2,4}(?:[.,]\d+)?)(\s*)%/g, (m, numStr, sp, off) => {
+    const val = parseFloat(numStr.replace(',', '.'));
+    if (!(val >= 50)) return m;                         // < 50 % = déjà correct ou non concerné
+    const win = text.slice(Math.max(0, off - 25), off + m.length + 12);
+    if (!CB.test(win)) return m;                        // pas un cashback → on ne touche pas
+    n++;
+    return `${fmt(val / 100, lang)}${sp}%`;             // conserve l'espace d'origine avant %
+  });
+  return { out, n };
+}
+
+(async () => {
+  const { data, error } = await sb.from('card_articles').select('id, card_id, lang, meta_title, meta_description');
+  if (error) { console.error('✗', error.message); process.exit(1); }
+  console.log(`\n${APPLY ? '=== APPLICATION ===' : '=== DRY-RUN ==='}\n`);
+  let rows = 0, tot = 0;
+  for (const a of data) {
+    const mt = fix(a.meta_title, a.lang);
+    const md = fix(a.meta_description, a.lang);
+    const k = mt.n + md.n;
+    if (!k) continue;
+    rows++; tot += k;
+    console.log(`[${a.card_id}/${a.lang}]`);
+    if (md.n) console.log(`  desc : ${a.meta_description}\n       → ${md.out}`);
+    if (mt.n) console.log(`  title: ${a.meta_title}\n       → ${mt.out}`);
+    if (APPLY) {
+      const patch = {};
+      if (mt.n) patch.meta_title = mt.out;
+      if (md.n) patch.meta_description = md.out;
+      const { error: e } = await sb.from('card_articles').update(patch).eq('id', a.id);
+      if (e) console.log(`  ✗ ${e.message}`);
+    }
+  }
+  console.log(`\n${rows} meta(s), ${tot} cashback ×100 corrigé(s)${APPLY ? '' : ' (dry-run)'}.`);
+})();
