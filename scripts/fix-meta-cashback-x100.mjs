@@ -31,7 +31,10 @@ function fmt(n, lang) {
 function fix(text, lang) {
   if (!text) return { out: text, n: 0 };
   let n = 0;
-  const out = text.replace(/(\d{2,4}(?:[.,]\d+)?)(\s*)%/g, (m, numStr, sp, off) => {
+  // Répare d'abord un éventuel artefact « 1,0,75 % » (régression d'une passe antérieure) → « 1,75 % ».
+  text = text.replace(/(\d)[.,]0[.,](\d+)(\s*)%/g, (_m, a, b, sp) => { n++; return `${a},${b}${sp}%`; });
+  // (?<![\d.,]) : ne matche pas le fragment après une virgule décimale (ex. le « 75 » de « 1,75 »).
+  const out = text.replace(/(?<![\d.,])(\d{2,4}(?:[.,]\d+)?)(\s*)%/g, (m, numStr, sp, off) => {
     const val = parseFloat(numStr.replace(',', '.'));
     if (!(val >= 50)) return m;                         // < 50 % = déjà correct ou non concerné
     const win = text.slice(Math.max(0, off - 25), off + m.length + 12);
