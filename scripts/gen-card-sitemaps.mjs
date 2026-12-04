@@ -25,7 +25,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = join(__dirname, '..', 'public');
 // Récup. core update : on exclut les fiches minces (trust < seuil, non curatées) —
 // même règle que le noindex on-page (src/pages/CardDetail.tsx), source commune.
-const { threshold: THIN_THRESHOLD, curated: CURATED_LIST } =
+const { threshold: THIN_THRESHOLD, curated: CURATED_LIST, discontinuedIndexable: DISC_LIST = [] } =
   JSON.parse(readFileSync(join(__dirname, 'curated-cards.json'), 'utf8'));
 const CURATED = new Set(CURATED_LIST);
 const BASE = 'https://topcryptocards.eu';
@@ -63,6 +63,17 @@ async function main() {
     for (const m of mk) byMarket[m].push(c.id);
   }
   console.log(`Fiches minces exclues (trust < ${THIN_THRESHOLD}, non curatées) : ${thinExcluded}`);
+
+  // Cartes ARRÊTÉES mais indexables (marque forte, cf. curated-cards.json) : exclues de la
+  // requête (status=discontinued) et sans marché → ré-injectées manuellement sur les langues
+  // de CONTENU (fr/de/es/it/en/pt ; be/at restent des doublons noindex). La fiche affiche
+  // « arrêtée + alternatives » (CardDetail) et reste index,follow pour capter la recherche.
+  const CONTENT_LANGS = ['fr', 'de', 'es', 'it', 'en', 'pt'];
+  for (const id of DISC_LIST) {
+    marketsForSlug.set(id, CONTENT_LANGS);
+    for (const m of CONTENT_LANGS) byMarket[m].push(id);
+  }
+  if (DISC_LIST.length) console.log(`Cartes arrêtées ré-indexées (marque forte) : ${DISC_LIST.length} × ${CONTENT_LANGS.length} marchés`);
 
   let totalUrls = 0;
   for (const lang of LANGS) {

@@ -11,5 +11,9 @@
     "gnosis-pay-card", "trade-republic-card", "deblock-card", "kraken-krak-card",
     "metamask-card", "ether-fi-cash", "bitget-card", "kucard", "young-platform-card",
     "bit2me-card", "brighty-card", "whitebit-nova"
+  ],
+  "_comment_discontinued": "Cartes ARRÊTÉES mais très recherchées (marque forte) : fiche gardée indexable avec traitement honnête « arrêtée + alternatives » (bandeau + meta dédiés dans CardDetail), et ré-ajoutée aux sitemaps par gen-card-sitemaps pour capter la recherche de marque. Les autres cartes discontinuées restent noindex + hors sitemap.",
+  "discontinuedIndexable": [
+    "coinbase-card", "binance-standard", "wirex-elite", "wirex-standard"
   ]
 }
