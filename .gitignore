@@ -35,3 +35,17 @@ vite.config.ts.timestamp-*.mjs
 
 .fuse_hidden*
 scripts/out/
+
+# ── Sécurité : ne JAMAIS committer de secrets (durci 2026-12) ──────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*-service-account.json
+*-sa.json
+**/credentials*.json
+secrets.*
+.supabase/

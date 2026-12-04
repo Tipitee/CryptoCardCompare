@@ -11,7 +11,8 @@
 import { createClient } from '@supabase/supabase-js';
 
 const URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-const ADMIN = process.env.ADMIN_SECRET || process.env.VITE_ADMIN_SECRET;
+// ADMIN_SECRET uniquement (jamais VITE_* : tout VITE_ est exposé au navigateur par Vite).
+const ADMIN = process.env.ADMIN_SECRET;
 const SERVICE = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
 // Pour la passerelle des Edge Functions, on utilise la clé SERVICE (valide, serveur)
 // plutôt que la clé anon locale qui peut être périmée après rotation.
