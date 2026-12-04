@@ -33,15 +33,50 @@ const ADJ = {
 };
 const lg = l => { const k = l === 'be' ? 'fr' : l === 'at' ? 'de' : l; return k in ADJ ? k : 'en'; };
 
-// « (connecteur )NN/100 » et formes écrites sans ambiguïté « NN von/su/sobre 100 (Punkten…) ».
+// « (connecteur )NN/100 » et formes écrites « NN von/su/sobre 100 (Punkten…) ».
 const WS = '[\\s\\u00a0\\u202f]*';
 const SLASH = new RegExp(`(?:\\b(?:de|du|of|of a|von|di|del|da|sobre|su)\\s+)?(\\d{1,3})${WS}/${WS}100\\b`, 'gi');
-const WRITTEN = new RegExp(`(\\d{1,3})${WS}(?:von|su|sobre)${WS}100(?:${WS}(?:Punkten|Punkte|punti|puntos|puntos))?`, 'gi');
+const WRITTEN = new RegExp(`(\\d{1,3})${WS}(?:von|su|sobre)${WS}100(?:${WS}(?:Punkten|Punkte|punti|puntos))?`, 'gi');
+
+// Plages (tournure prépositionnelle) pour les langues où l'adjectif se place AVANT le nom
+// et casse la grammaire si inséré en plein milieu (EN, DE).
+const RANGE_EN = s => s >= 65 ? 'high' : s >= 42 ? 'moderate' : 'low';
+const RANGE_DE = s => s >= 65 ? 'hohen' : s >= 42 ? 'soliden' : 'niedrigen';
+
+// EN : réécrit la clause « trust/confidence score » pour qu'elle reste grammaticale.
+function stripEN(text) {
+  let n = 0; const c = () => { n++; };
+  let t = text;
+  // « a/the (very) low|moderate|high NN/100 trust score » → on retire juste le chiffre
+  t = t.replace(/\b(a |an |the )?((?:very |notably )?(?:low|moderate|high))\s+(\d{1,3})\s*\/\s*100\s+(trust|confidence)\s+score/gi,
+    (_m, art, adj, _num, kind) => { c(); return `${art || ''}${adj} ${kind} score`; });
+  // « trust/confidence score (of just) NN/100 » → « … score in the low/moderate/high range »
+  t = t.replace(/\b(trust|confidence)\s+score\b[:\s]+(?:of\s+)?(?:just\s+|only\s+)?(\d{1,3})\s*\/\s*100/gi,
+    (_m, kind, num) => { c(); return `${kind} score in the ${RANGE_EN(+num)} range`; });
+  // « NN/100 trust score » (chiffre avant le nom) → « low/moderate/high trust score »
+  t = t.replace(/\b(\d{1,3})\s*\/\s*100\s+(trust|confidence)\s+score/gi,
+    (_m, num, kind) => { c(); return `${RANGE_EN(+num)} ${kind} score`; });
+  // filet de sécurité
+  t = t.replace(/\b(\d{1,3})\s*\/\s*100\b/g, (_m, num) => { c(); return `in the ${RANGE_EN(+num)} range`; });
+  return { out: t, n };
+}
+
+// DE : tournure « im niedrigen/soliden/hohen Bereich » (évite l'accord d'adjectif).
+function stripDE(text) {
+  let n = 0; const c = () => { n++; };
+  let t = text.replace(/\b(Vertrauens-?[Ss]core|Trust-?[Ss]core|Vertrauenswert|Vertrauensindex)\b\s*(?:[:–-]\s*)?(?:von\s+)?(?:nur\s+)?(\d{1,3})\s*\/\s*100(?:\s*Punkten?)?/gi,
+    (_m, noun, num) => { c(); return `${noun} im ${RANGE_DE(+num)} Bereich`; });
+  t = t.replace(/\b(\d{1,3})\s*\/\s*100(?:\s*Punkten?)?/g, (_m, num) => { c(); return `im ${RANGE_DE(+num)} Bereich`; });
+  return { out: t, n };
+}
 
 function strip(text, lang) {
   if (!text) return { out: text, n: 0 };
-  let n = 0;
-  const adj = ADJ[lg(lang)];
+  const k = lg(lang);
+  if (k === 'en') return stripEN(text);
+  if (k === 'de') return stripDE(text);
+  // fr/es/it/pt : l'adjectif après le nom tombe juste (« score de confiance faible »).
+  let n = 0; const adj = ADJ[k];
   let out = text.replace(SLASH, (_m, num) => { n++; return adj(parseInt(num, 10)); });
   out = out.replace(WRITTEN, (_m, num) => { n++; return adj(parseInt(num, 10)); });
   return { out, n };
