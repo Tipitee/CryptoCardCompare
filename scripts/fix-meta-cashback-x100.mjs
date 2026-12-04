@@ -21,6 +21,13 @@ const sb = createClient(
 const APPLY = process.argv.includes('--apply');
 const CB = /cashback|basis|base|interess|interest|aktien|etf|wbt|récompense|reward|prämie|premi/i;
 
+// Artefacts ×100 SOUS le seuil 50 % (donc non attrapés par la règle générale), identifiés
+// manuellement par recoupement intra-carte (ex. xPortal : max EN 50 %→0,5 %, donc la base
+// DE « 10 % » est aussi ×100 → 0,1 %). Remplacement littéral scoppé par card_id.
+const EXPLICIT = [
+  { card: 'xportal-card', from: '10 % Basis-Cashback', to: '0,1 % Basis-Cashback' },
+];
+
 // Formate un nombre dans la langue (séparateur décimal), sans décimale inutile.
 function fmt(n, lang) {
   const s = Number.isInteger(n) ? String(n) : String(+n.toFixed(2));
@@ -51,8 +58,16 @@ function fix(text, lang) {
   console.log(`\n${APPLY ? '=== APPLICATION ===' : '=== DRY-RUN ==='}\n`);
   let rows = 0, tot = 0;
   for (const a of data) {
-    const mt = fix(a.meta_title, a.lang);
-    const md = fix(a.meta_description, a.lang);
+    // Correctifs explicites sous-seuil (scoppés par carte) appliqués avant la règle générale.
+    let t0 = a.meta_title || '', d0 = a.meta_description || '';
+    for (const e of EXPLICIT) {
+      if (e.card === a.card_id) { t0 = t0.split(e.from).join(e.to); d0 = d0.split(e.from).join(e.to); }
+    }
+    const mt = fix(t0, a.lang);
+    const md = fix(d0, a.lang);
+    // force la détection de changement même si seul le correctif explicite a agi
+    if (t0 !== (a.meta_title || '') && mt.n === 0) mt.n = 1;
+    if (d0 !== (a.meta_description || '') && md.n === 0) md.n = 1;
     const k = mt.n + md.n;
     if (!k) continue;
     rows++; tot += k;
