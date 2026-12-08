@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import BLOG_INDEX_KEEP from '../data/blogIndexKeep.json';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, BookOpen, Calendar, Clock, ExternalLink, Tag } from 'lucide-react';
 import type { BlogPost as BlogPostType } from '../types/blog';
@@ -152,6 +153,24 @@ function formatDate(iso: string, lang: string): string {
   });
 }
 
+const BLOG_KEEP = new Set<string>(BLOG_INDEX_KEEP as string[]);
+/** Market-specific tax/regulation topics stay indexable in their own market. */
+const LOCAL_TOPIC_RE: Record<string, RegExp> = {
+  fr: /(france|impot|flat-tax|fiscalite|mica)/,
+  de: /(deutschland|steuer|bafin|mica)/,
+  es: /(espana|hacienda|irpf|declarar|fiscalidad|mica)/,
+  it: /(italia|tassazione|fiscale|mica)/,
+  pt: /(portugal|fiscalidade|irs|mica)/,
+};
+/** …unless the slug is about ANOTHER country (e.g. a DE post on French tax). */
+const FOREIGN_COUNTRY_RE: Record<string, RegExp> = {
+  fr: /(belgique|deutschland|espana|italia|portugal|autriche)/,
+  de: /(frankreich|belgien|spanien|italien|portugal|oesterreich|osterreich)/,
+  es: /(francia|belgica|alemania|italia|portugal|austria)/,
+  it: /(francia|belgio|germania|spagna|portogallo|austria)/,
+  pt: /(franca|belgica|alemanha|espanha|italia|austria)/,
+};
+
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
   const { t } = useTranslation('blog');
@@ -232,13 +251,20 @@ export default function BlogPost() {
   // HTTP 200 — that is a soft 404 to Google. Mark it noindex so it's dropped cleanly
   // instead of being flagged. (Checked after loading, so prerender captures the real state.)
   const missingPost = !loading && (notFound || !post);
+  // Index focus (core-update recovery, 2026-12-08): ~100 articles are translated
+  // into 6 markets; Google refuses most non-EN copies (« explorée – non indexée »).
+  // Non-EN posts stay indexable only if they earned impressions (GSC 26/09–08/11,
+  // src/data/blogIndexKeep.json) or cover the market's OWN tax/regulation topic.
+  const outOfFocusMarket = lang !== 'en' && !!slug
+    && !BLOG_KEEP.has(`/${lang}/blog/${slug}`)
+    && !(LOCAL_TOPIC_RE[lang]?.test(slug) && !FOREIGN_COUNTRY_RE[lang]?.test(slug));
   useSeoMeta({
     title: post?.meta_title || (post ? `${post.title} | TopCryptoCards` : 'TopCryptoCards'),
     description: buildBlogMetaDesc(post, lang),
     image: post?.image_hero || undefined,
     type: 'article',
     lang,
-    noindex: thinContent || missingPost || undefined,
+    noindex: thinContent || missingPost || outOfFocusMarket || undefined,
   });
 
   useEffect(() => {
