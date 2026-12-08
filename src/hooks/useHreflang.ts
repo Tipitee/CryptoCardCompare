@@ -53,7 +53,19 @@ export interface HreflangOptions {
   xDefault?: string;
   /** Omit x-default entirely. */
   noXDefault?: boolean;
+  /**
+   * be/at pages are noindex by default (useSeoMeta, DUPLICATE_MARKETS): an
+   * hreflang must never point to a noindex URL. Unless the be/at variant of
+   * THIS page is indexable (genuinely market-specific content), fr-BE points to
+   * the FR URL and de-AT to the DE URL — Google then serves the FR/DE page to
+   * Belgian/Austrian searchers, and MarketSuggestBanner offers them the local
+   * market version on arrival.
+   */
+  indexableMarkets?: Partial<Record<'be' | 'at', boolean>>;
 }
+
+/** be/at reuse fr/de content: parent market whose URL stands in for them. */
+const MARKET_PARENT: Record<string, string> = { be: 'fr', at: 'de' };
 
 type HreflangBuilder = (lang: string) => string | null | undefined;
 
@@ -69,13 +81,21 @@ export function useHreflang(
     document.querySelectorAll(`link[${ATTR}]`).forEach(el => el.remove());
 
     // Resolve to a flat list of { lang, href } pairs
-    const entries: HreflangEntry[] =
+    const raw: HreflangEntry[] =
       typeof input === 'function'
         ? LANGS.flatMap(l => {
             const href = input(l);
             return href ? [{ lang: l, href }] : [];
           })
         : input;
+
+    // be/at → parent URL unless this page's be/at variant is indexable
+    const entries: HreflangEntry[] = raw.flatMap(e => {
+      const parent = MARKET_PARENT[e.lang];
+      if (!parent || options.indexableMarkets?.[e.lang as 'be' | 'at']) return [e];
+      const parentEntry = raw.find(x => x.lang === parent);
+      return parentEntry ? [{ lang: e.lang, href: parentEntry.href }] : [];
+    });
 
     if (entries.length === 0) return;
 

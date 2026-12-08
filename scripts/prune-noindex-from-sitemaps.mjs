@@ -45,7 +45,39 @@ function fileFor(loc) {
   return null; // pas de fichier prérendu
 }
 
+const CLASS_CACHE = new Map();
 function classify(loc) {
+  if (CLASS_CACHE.has(loc)) return CLASS_CACHE.get(loc);
+  const c = classifyRaw(loc);
+  CLASS_CACHE.set(loc, c);
+  return c;
+}
+
+// hreflang alternates must never point to a noindex URL (2026-12-08). de-AT /
+// fr-BE alternates whose /at or /be URL is noindex are re-pointed to the DE / FR
+// URL of the same block (mirrors useHreflang); any other alternate to a noindex
+// URL is dropped.
+const PARENT_TAG = { 'de-AT': 'de', 'fr-BE': 'fr' };
+const LINK_RE = /<xhtml:link[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"[^>]*\/>/g;
+let altFixed = 0, altDropped = 0;
+function fixAlternates(block) {
+  const links = [...block.matchAll(LINK_RE)].map(m => ({ tag: m[1], href: m[2], raw: m[0] }));
+  if (!links.length) return block;
+  const hrefOf = Object.fromEntries(links.map(l => [l.tag, l.href]));
+  let out = block;
+  for (const l of links) {
+    if (l.tag === 'x-default' || classify(l.href) !== 'noindex') continue;
+    const parentHref = PARENT_TAG[l.tag] && hrefOf[PARENT_TAG[l.tag]];
+    if (parentHref && classify(parentHref) !== 'noindex') {
+      out = out.replace(l.raw, l.raw.replace(`href="${l.href}"`, `href="${parentHref}"`)); altFixed++;
+    } else {
+      out = out.replace(new RegExp(`\\s*${l.raw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`), ''); altDropped++;
+    }
+  }
+  return out;
+}
+
+function classifyRaw(loc) {
   const f = fileFor(loc);
   if (!f) return 'missing';
   try { return NOINDEX_RE.test(fs.readFileSync(f, 'utf8')) ? 'noindex' : 'ok'; }
@@ -60,18 +92,20 @@ for (const name of sitemaps) {
   const fp = path.join(DIST, name);
   const xml = fs.readFileSync(fp, 'utf8');
   const blocks = xml.match(/<url>[\s\S]*?<\/url>/g) || [];
-  let kept = [], ni = 0, miss = 0;
+  let kept = [], ni = 0, miss = 0, altChanged = false;
   for (const b of blocks) {
     const loc = (b.match(/<loc>([^<]+)<\/loc>/) || [])[1];
     if (!loc) { kept.push(b); continue; }
     const c = classify(loc);
     if (c === 'noindex') { ni++; continue; }
     if (c === 'missing') { miss++; if (DROP_MISSING) continue; }
-    kept.push(b);
+    const fixed = fixAlternates(b);
+    if (fixed !== b) altChanged = true;
+    kept.push(fixed);
   }
   totalKept += kept.length; totalNoindex += ni; totalMissing += miss;
   report.push({ name, before: blocks.length, after: kept.length, noindex: ni, missing: miss });
-  if (!DRY && ni > 0) {
+  if (!DRY && (ni > 0 || altChanged)) {
     const head = xml.slice(0, xml.indexOf('<url>') >= 0 ? xml.indexOf('<url>') : xml.length);
     const tail = '</urlset>\n';
     const body = kept.join('\n');
@@ -85,4 +119,5 @@ for (const r of report.sort((a, b) => b.noindex - a.noindex)) {
   if (r.noindex || r.missing) console.log(`  ${r.name.padEnd(24)} ${r.before} → ${r.after}  (noindex -${r.noindex}${r.missing ? `, missing ${r.missing}` : ''})`);
 }
 console.log(`\n  Total conservé : ${totalKept} | noindex retirés : ${totalNoindex} | sans fichier : ${totalMissing}${DROP_MISSING ? ' (retirés)' : ' (gardés — relancer avec --drop-missing pour les retirer)'}`);
+console.log(`  hreflang vers noindex : ${altFixed} re-pointés (de-AT→de, fr-BE→fr), ${altDropped} retirés`);
 if (DRY) console.log('\n  (dry-run : aucun fichier modifié)');

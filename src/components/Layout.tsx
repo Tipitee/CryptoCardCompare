@@ -7,6 +7,7 @@ import { useLocalizedRoute } from '../hooks/useLocalizedRoute';
 import CountrySwitcher from './CountrySwitcher';
 import LanguageSync from './LanguageSync';
 import CookieBanner from './CookieBanner';
+import MarketSuggestBanner from './MarketSuggestBanner';
 import { useEffect, useRef, useState } from 'react';
 import { ROUTE_TRANSLATIONS, contentLang, displayLang } from '../i18n/types';
 import { THEMATIC_ROUTES, THEMATIC_NAV_LABELS, REVIEW_NAV_LABELS, VVP_SLUGS, VVP_NAV_LABELS } from '../config/routes';
@@ -160,6 +161,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen flex flex-col bg-bg">
       <LanguageSync />
+      <MarketSuggestBanner />
 
       {/* ── Skip to content (keyboard / screen reader) ── */}
       <a href="#main-content" className="skip-to-content">

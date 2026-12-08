@@ -211,6 +211,12 @@ const THEME_CONFIG: Record<string, Record<string, {
 // Propagate be→fr and at→de content aliases into THEME_CONFIG (skip if explicit
 // be/at already set, e.g. best/cashback/bitcoin keep their market-specific copy).
 // Without this, themes lacking be/at fell back to English on /be/ and /at/ URLs.
+// Themes with their OWN be/at copy are recorded BEFORE the propagation (after it,
+// every theme "has" a be/at entry and indexability can't be judged any more).
+const EXPLICIT_MARKET_COPY = new Set<string>();
+for (const theme of Object.keys(THEME_CONFIG)) {
+  for (const m of ['be', 'at'] as const) if (THEME_CONFIG[theme][m]) EXPLICIT_MARKET_COPY.add(`${theme}:${m}`);
+}
 for (const theme of Object.keys(THEME_CONFIG)) {
   if (THEME_CONFIG[theme].fr && !THEME_CONFIG[theme].be) THEME_CONFIG[theme].be = THEME_CONFIG[theme].fr;
   if (THEME_CONFIG[theme].de && !THEME_CONFIG[theme].at) THEME_CONFIG[theme].at = THEME_CONFIG[theme].de;
@@ -1767,7 +1773,12 @@ export default function ThematicPage({ theme }: ThematicPageProps) {
 
   // be/at thematic pages are indexed ONLY when this theme has genuinely
   // market-specific content (its own be/at entry, not a fr/de fallback).
-  const hasMarketSpecificContent = !!THEME_CONFIG[theme]?.[lang];
+  // Bug fixed 2026-12-08: this read THEME_CONFIG AFTER the be→fr / at→de alias
+  // propagation, so EVERY be/at thematic page counted as "specific" and was
+  // indexed as a duplicate of its fr/de twin.
+  const hasMarketSpecificContent = lang === 'be' || lang === 'at'
+    ? EXPLICIT_MARKET_COPY.has(`${theme}:${lang}`)
+    : !!THEME_CONFIG[theme]?.[lang];
   useSeoMeta({
     title: config?.title || 'TopCryptoCards',
     description: config?.description || '',
@@ -1780,6 +1791,7 @@ export default function ThematicPage({ theme }: ThematicPageProps) {
   useHreflang(
     (() => { const slugs = THEMATIC_SLUGS[theme]; return slugs ? (l: string) => slugs[l] ? `https://topcryptocards.eu/${l}/${slugs[l]}` : null : null; })(),
     [theme],
+    { indexableMarkets: { be: EXPLICIT_MARKET_COPY.has(`${theme}:be`), at: EXPLICIT_MARKET_COPY.has(`${theme}:at`) } },
   );
 
   /* Schema.org */

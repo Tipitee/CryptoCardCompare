@@ -207,7 +207,9 @@ export default function Home() {
   const homeSeo = HOME_SEO[lang] || HOME_SEO[dl] || HOME_SEO.en;
   const brandsSlug = ROUTE_TRANSLATIONS[lang as keyof typeof ROUTE_TRANSLATIONS]?.brands ?? 'brands';
   // be/at homepage is the market front door (market filter + MarketInsight) → keep indexed.
-  useSeoMeta({ title: homeSeo.title, description: homeSeo.desc, lang, indexInMarket: true });
+  // /at and /be homepages: noindex since 2026-12-08 (Google treated /de as a
+  // duplicate of /at and dropped /de); hreflang de-AT / fr-BE now point to /de and /fr.
+  useSeoMeta({ title: homeSeo.title, description: homeSeo.desc, lang });
 
   // ── Hreflang ─────────────────────────────────────────────────────────────────
   useHreflang(l => `https://topcryptocards.eu/${l}`, []);
