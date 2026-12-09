@@ -18,3 +18,9 @@ Comparer chaque réponse à la section « How AI should describe us » de your-s
 
 OUTPUT : table — dimension | ce que dit chaque modèle | match (oui/partiel/non) | la page ou le manque de contenu qui cause l'écart. Puis LA correction prioritaire.
 « Partiel » = avertissement, pas un pass. La dérive de perception coûte des recommandations avant que la visibilité ne baisse.
+
+---
+## Run 2026-11-04 (perception mensuelle, WebSearch uniquement)
+- FR "Qu'est-ce que TopCryptoCards" / EN "What is TopCryptoCards" / "vs cryptocardindex.com" : topcryptocards.eu n'apparaît dans AUCUN résultat. Les moteurs nous confondent avec des cartes à collectionner / NFT (coingecko, opensea) ou renvoient des guides tiers.
+- CATEGORY: non (entité inconnue) | DIFFERENTIATOR: non | AUDIENCE: non | TRUST: non
+- Correction prioritaire : créer une page « À propos / Qui sommes-nous » avec la one-liner exacte de brand-voice.md + schema Organization/WebSite, et la citer ailleurs (Product Hunt, profils, Reddit). Note : cryptocardindex.com a une présence Product Hunt, pas nous.

@@ -1,29 +1,28 @@
 {
-  "generated": "2026-10-24",
+  "generated": "2026-12-05",
   "changes": [
     {
-      "card": "Binance Card",
-      "match": {
-        "name": "Binance Card"
-      },
-      "set": {
-        "status": "discontinued"
-      },
-      "reason": "Carte Visa Binance arrêtée dans l'EEE le 20/12/2023 ; fiche live la présente comme disponible EEE (jusqu'à 8% BNB). Binance bloque en plus les nouvelles inscriptions EEE depuis 01/07/2026.",
-      "source": "https://blockworks.com/news/binance-europe-visa-services ; https://tech-insider.org/binance-eu-exit/",
+      "card": "Gnosis Pay Card",
+      "match": { "name": "Gnosis Pay Card" },
+      "set": { "status": "discontinued", "cashback_base": 0, "cashback_premium": 0 },
+      "reason": "Cartes grand public Gnosis Pay coupées le 20/12/2026 23:59 UTC (avis porteurs 21/09/2026, migration vers partenaires B2B type MiniPay) ; programme cashback GNO terminé le 30/09/2026 (dernière distribution 07/10/2026).",
+      "source": "https://cryptobriefing.com/gnosis-pay-shutdown-consumer-cards-b2b/ (24/09/2026)",
       "confidence": "high"
     },
     {
-      "card": "Bybit Card",
-      "match": {
-        "name": "Bybit Card"
-      },
-      "set": {
-        "available_france": true,
-        "card_network": "Mastercard"
-      },
-      "reason": "Bybit EU sert l'EEE sauf Malte (France incluse) ; réseau Mastercard (fiche live incohérente : tableau Mastercard / texte Visa). Cashback 2-10% en BTC confirmé.",
-      "source": "https://www.gettex.de/en/news-overview/newsdetail/eqs-news-bybit-eu-introduces-bitcoin-cashback-on-the-bybit-card-turning-everyday-spending-into-btc",
+      "card": "Young Platform Card",
+      "match": { "name": "Young Platform Card" },
+      "set": { "status": "active" },
+      "reason": "Carte Young toujours commandable dans l'app (section Cash), cashback YNG jusqu'à 3,6 % avec Club Platinum ; service réservé aux résidents italiens. La fiche affiche à tort 'dismessa'.",
+      "source": "https://support.youngplatform.com/hc/en-us/articles/37603019865362-Club-benefit-YNG-cashback-with-the-Card (consulté 05/12/2026)",
+      "confidence": "medium"
+    },
+    {
+      "card": "Revolut Metal",
+      "match": { "name": "Revolut Metal" },
+      "set": { "annual_fees": 227.88 },
+      "reason": "Prix Metal varie par pays (12/2026) : FR 18,99 €/mois = 227,88 €/an ; BE/AT 17,99 € (215,88) ; DE/ES/IT 15,99 € (191,88). La valeur actuelle 203,88 € (16,99 €/mois) ne correspond à aucun marché du site. Valeur FR proposée ; à arbitrer (note par marché).",
+      "source": "revolut.com/en-FR/metal, /en-BE/metal, /en-DE/metal, /en-ES/metal, /en-IT/metal, /en-AT/metal (titres pages officielles, 05/12/2026)",
       "confidence": "medium"
     }
   ]

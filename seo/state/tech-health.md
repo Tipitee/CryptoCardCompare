@@ -1,17 +1,17 @@
-# Tech Health — 2026-11-03
+# Tech Health — 2026-12-08
 
-Statut global : 🟡 (4/6 OK, 2 non vérifiables via web_fetch — statuts HTTP invisibles)
+Statut global : 🟡 (5/6 OK, 1 échec confirmé — web_fetch puis navigateur intégré, fetch same-origin, vrais statuts HTTP)
 
 | Sévérité | Check | Résultat | Détail |
 |---|---|---|---|
-| — | Root redirect / | ✅* | / résolu vers /fr (canonical /fr) ; statut 301/302 non observable |
-| — | Prerender /fr localisé | ✅ | titre « Meilleure Carte Crypto France 2026, Cashback | TopCryptoCards », og:locale fr_FR |
-| 🟡 | Vrai 404 | ⚠️ | /de/xxx-page-inexistante-404 renvoie un shell HTML (titre « Comparatif cartes crypto Europe ») sans erreur fetch, comme le 27/10 — fallback 200 probable. À confirmer par curl -I |
-| 🟡 | hreflang sans 404 | ⚠️ | /fr/cartes/nexo-card chargée ; aucun hreflang extrait (probable limite du convertisseur markdown) |
-| — | Crawlers IA autorisés | ✅ | GPTBot/Perplexity/ClaudeBot/Google-Extended = Allow / |
-| — | Sitemaps enfants | ✅ | index OK, 18 enfants, lastmod 2026-11-03 (enfants non re-fetchés) |
+| — | Root redirect / | ✅ | fetch redirect:manual → opaqueredirect (redirection 30x, pas 200) |
+| — | Prerender /fr localisé | ✅ | 200, lang="fr", titre « Meilleure Carte Crypto France 2026, Cashback | TopCryptoCards », 182 540 car. |
+| 🟡 | Vrai 404 | ❌ | /de/xxx-page-inexistante-404 → HTTP 200 (titre « TopCryptoCards — Comparatif cartes crypto Europe ») : soft-404, 7e semaine. Fix : `/* /404.html 404` dans public/_redirects |
+| — | hreflang sans 404 | ✅ | /fr/cartes/nexo-card 200, 9 hreflang, tous → 200 |
+| — | Crawlers IA autorisés | ✅ | robots.txt 200, GPTBot/PerplexityBot/ClaudeBot/Google-Extended en Allow: /, aucun `Disallow: /` |
+| — | Sitemaps enfants | ✅ | index 200, 18 enfants (lastmod 2026-12-07), tous → 200 |
 
-Aucune régression nouvelle vs 2026-10-27 ; check 404 toujours en suspens (2e semaine).
+Aucune régression vs 2026-12-01 (résultats identiques).
 
 ## Historique
 ### 2026-07-28 — 🔴 (probe échec réseau, non concluant : 7 checks "fetch failed")
@@ -28,4 +28,9 @@ Aucune régression nouvelle vs 2026-10-27 ; check 404 toujours en suspens (2e se
 ### 2026-10-20 — 🟢 6/6 OK (web_fetch). Aucune régression.
 ### 2026-10-27 — 🟡 5/6 (web_fetch). /de/xxx-404 sans erreur fetch : fallback 404 à confirmer.
 ### 2026-11-03 — 🟡 4/6 (web_fetch). 404 toujours ambigu (2e semaine), hreflang non extractibles. Aucune nouvelle régression.
+### 2026-11-10 — 🟡 4/6 (web_fetch). Soft-404 probable (3e semaine), hreflang non extractibles. Aucune nouvelle régression.
+### 2026-11-17 — 🟡 5/6 (navigateur intégré, fetch same-origin). Soft-404 CONFIRMÉ (HTTP 200, 4e semaine) ; hreflang 9/9 → 200. Aucune nouvelle régression.
+### 2026-11-24 — 🟡 5/6 (navigateur intégré, fetch same-origin). Soft-404 toujours présent (HTTP 200, 5e semaine) ; hreflang 9/9 → 200. Aucune nouvelle régression.
+### 2026-12-01 — 🟡 5/6 (navigateur intégré, fetch same-origin). Soft-404 toujours présent (HTTP 200, 6e semaine) ; hreflang 9/9 → 200. Aucune nouvelle régression.
+### 2026-12-08 — 🟡 5/6 (web_fetch + navigateur intégré, fetch same-origin). Soft-404 toujours présent (HTTP 200, 7e semaine) ; hreflang 9/9 → 200. Aucune nouvelle régression.
 (les runs précédents restent ici — ne pas écraser cette section à la main)

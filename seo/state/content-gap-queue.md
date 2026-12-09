@@ -663,3 +663,33 @@ Sources: buyer-queries.csv (25 q), sitemaps thematic/pages/blog/reviews (581 pos
 - **Gate** : nouvelle page = volume/doublon → refusé.
 - **Anomalies** : slugs FR (`carte-crypto-plafonds-limites-guide-complet`, `declarer-cashback-crypto-impots-guide-complet`) toujours non localisés sous /de /es /it /en/blog/ ; marché `pt` absent d'overview.md (maj 2026-07-16 périmée).
 - **Action n°1 cette semaine** : écrire 09-25 BRIEF 1 `/de/bitpanda-karte-stufen` (jamais exécuté), puis reformats BRIEF 2/3.
+
+---
+
+## Run 2026-11-06 (A8 content-gap) — AUCUN NOUVEAU BRIEF (saturation, 9e run consécutif)
+- **Pass 1** : ⚠ sitemaps NON re-fetchables ce run (proxy sandbox 403 sur topcryptocards.eu, curl local et cloud). Verdict repris du run 10-30 (25 buyer queries couvertes ou déjà en file) — non revérifié. À re-tester au prochain run avec accès web_fetch.
+- **Pass 2** : cryptocardindex.com → seulement Product Hunt/hunted.space/peerlist (annuaires), aucun guide dédié. Koinly → `/blog/tags/crypto-cards/` + forum/feedback (cashback fiscal), rien de neuf vs cluster fiscal déjà briefé (09-04). Aucun gap neuf.
+- **Pass 3** : rien de nouveau (reformats BTC-cashback / sans-staking déjà briefés 09-25 BRIEF 2/3).
+- **Gate** : nouvelle page = volume/doublon → refusé.
+- **Anomalies persistantes** : slugs FR non localisés sous /de /es /it /en/blog/ ; overview.md périmé (2026-07-16, pt absent).
+- **Action n°1 cette semaine** : écrire 09-25 BRIEF 1 `/de/bitpanda-karte-stufen` (jamais exécuté), puis reformats BRIEF 2/3.
+
+---
+
+## Run 2026-11-27 (A8 content-gap) — AUCUN NOUVEAU BRIEF (saturation, 10e run consécutif)
+- **Pass 1** : sitemaps live toujours bloqués (proxy 403, cloud + local). Vérif faite sur les sitemaps du repo `public/sitemap-*.xml` (2 204 URLs uniques ; thematic daté 2026-08-27, blog 2026-11-10). Les 25 buyer queries restent couvertes ou déjà en file. UK « Which crypto cards work in the UK? » = toujours partielle (`/en/crypto-cards-europe`, `/en/blog/binance-card-uk-availability-alternatives`, `/en/blog/crypto-card-cashback-tax-uk-2026`) — `/en/crypto-cards-uk` déjà briefé (07-23), non publié. `/de/bitpanda-karte-stufen` toujours absent.
+- **Pass 2** : cryptocardindex.com → Product Hunt uniquement, aucun guide dédié. Koinly → `/blog/crypto-debit-cards-tax/` (+ja/da/de), déjà couvert par le cluster fiscal. Aucun gap neuf.
+- **Pass 3 (signal cannibalisation, pas de brief)** : DE a 3 posts Netflix/Spotify (`krypto-karte-abos-netflix-spotify-2026` + `krypto-karte-streaming-abos-netflix-spotify` + `abonnements-zurueckerstattet-…`) et 2 posts Steuern (`krypto-cashback-steuern-deutschland-2026` vs `…-deutschland-oesterreich-2026`) → à consolider via A-refresh/dégraissage, pas de nouvelle page.
+- **Gate** : nouvelle page = volume/doublon → refusé.
+- **Anomalies persistantes** : slugs FR non localisés sous /de /es /it /en /at/blog/ ; overview.md périmé ; `public/sitemap-thematic.xml` non régénéré depuis 08-27.
+- **Action n°1 cette semaine** : écrire 09-25 BRIEF 1 `/de/bitpanda-karte-stufen` (jamais exécuté, 9 semaines), puis `/en/crypto-cards-uk`.
+
+---
+
+## Run 2026-12-04 (A8 content-gap) — AUCUN NOUVEAU BRIEF (saturation, 11e run consécutif)
+- **Pass 1** : sitemaps live toujours non fetchés (curl local vide). Vérif sur `public/sitemap-*.xml` du repo (2 204 URLs uniques, inchangés depuis le run 11-27 ; blog daté 11-10, thematic 08-27). Les 25 buyer queries restent couvertes ou déjà en file. UK = toujours partielle, `/en/crypto-cards-uk` briefé (07-23) non publié. `/de/bitpanda-karte-stufen` toujours absent.
+- **Pass 2** : cryptocardindex.com → Product Hunt uniquement, aucun guide dédié. Koinly → `/blog/crypto-debit-cards-tax/` (+ja/da/de), déjà couvert par le cluster fiscal (09-04). Voisins SERP (coingecko, coingape, defillama) : pages « méthodologie » → déjà couvertes (`/fr|en|de|be|at/methodologie|methodology|methodik`). Aucun gap neuf.
+- **Pass 3 / demande GSC (live-gsc-insight-2026-11)** : grappe Krak déjà traitée (fiche+avis 6 langues, FAQ 9 Q/R, `kraken-alternativen`, drafts `seo/drafts/s-krak-vs-bank-n26-*`). « Krak vs Wise / Chase / HSBC » = demande faible (6-24 imp) et `en/blog/crypto-card-vs-traditional-bank-card-which-to-choose-2026` existe → enrichir ce post (section Krak vs Wise) plutôt que nouvelle page. Pas de brief.
+- **Gate** : nouvelle page = volume/doublon → refusé. Cohérent avec la pause génération nouveaux articles (commit 44c03e4, core update).
+- **Anomalies persistantes** : slugs FR non localisés sous /de /es /it /en /at/blog/ ; overview.md périmé (2026-07-16, pt absent) ; `public/sitemap-thematic.xml` non régénéré depuis 08-27.
+- **Action n°1 cette semaine** : écrire 09-25 BRIEF 1 `/de/bitpanda-karte-stufen` (jamais exécuté, 10 semaines) — ou, si la pause post-core-update interdit toute nouvelle page, publier d'abord le draft Krak vs N26 (déjà rédigé, demande GSC n°1).

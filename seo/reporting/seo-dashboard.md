@@ -3,6 +3,8 @@ Mis à jour chaque semaine par les automations. C'est LE fichier à ouvrir.
 
 ---
 
+> ⏸️ **Run 09/11 : exports GSC périmés (56 j) → analyse non exécutée.** Dernier état connu = crash du 14/09 (0 clic/28 j). Action : exporter GSC (2 min) puis /report. Voir report-2026-11-09.md.
+
 ## Cette semaine — 2026-09-14
 
 > ♻️ **Run 14/09 sur le MÊME export que le 08/09** (gsc-data non rechargé depuis, 6 j < seuil 7 j mais figé) → aucun mouvement W/W nouveau à lire. Sync chat : depuis le dernier run, ajout du **marché Portugal (pt)** — `llms.txt` + `llms-full.txt` + top-up `cards.markets` Supabase (79/80 cartes déjà taguées), dates localisées + page 404 PT. Rien de neuf côté outreach (toujours à lancer).
@@ -25,10 +27,42 @@ Mis à jour chaque semaine par les automations. C'est LE fichier à ouvrir.
 - Clics plats + visibilité ↑ = l'AI SEO compose de façon invisible au rank tracker → tenir le cap.
 - Un marché ↑ et un autre ↓ = aller voir le weekly report segmenté avant de conclure.
 
-## Focus de la semaine (maj 2026-11-02 — A12 Weekly Digest)
+## Focus de la semaine (maj 2026-12-07 — A12 Weekly Digest)
+> A12 07/12 : tech 🟡 5/6 (01/12, soft-404 /de 7e sem.) ; SERP 26/11 absent top 10 sur 12/12 (pas de run 03/12 ; guru99 #1 FR+DE, cryptoslate #1 EN, bybit wiki #1 ES, aranzulla #1 IT, revolut #1 BE, wko.at #1 AT) ; IA 0/25 (18/11, runs SoV 25/11 + 02/12 manquants) ; clics par marché inconnus (export GSC figé depuis 14/09, 84 j) ; decay/striking-distance vides ; aucun CRITIQUE → priorité = **content-gap**. Digest : `reporting/digest-2026-12-07.md`.
+
+**Action de la semaine : publier le draft Krak vs N26 (`seo/drafts/s-krak-vs-bank-n26-*`, 6 langues, déjà rédigé, demande GSC n°1) — fallback A8 compatible avec la pause nouveaux articles (commit 44c03e4) ; `/de/bitpanda-karte-stufen` reste le suivant (non exécuté depuis 10 sem.).** _Baselines manquantes : export GSC frais ; runs SoV 25/11 + 02/12 ; run SERP 03/12 ; `internal-link-finder` ; outreach (domaines référents ≈ 0)._
+
+<details><summary>Focus précédent (2026-11-30)</summary>
+> A12 30/11 : tech 🟡 5/6 (24/11, soft-404 /de 5e sem., 200+noindex à arbitrer) ; SERP 26/11 absent top 10 sur 12/12 (guru99 #1 FR+DE, cryptoslate #1 EN, bybit wiki #1 ES, aranzulla #1 IT, revolut #1 BE, wko.at #1 AT) ; IA 0/25 (18/11, pas de run SoV le 25/11) ; clics par marché inconnus (export GSC figé depuis 14/09, 77 j) ; decay/striking-distance vides ; aucun CRITIQUE → priorité = **content-gap**. Digest : `reporting/digest-2026-11-30.md`.
+
+**Action de la semaine : rédiger et publier `/de/bitpanda-karte-stufen` (+ /at) — BRIEF 1 du run content-gap du 25/09, non exécuté depuis ~10 sem. ; vérifier paliers/seuils/taux dans `cards` avant publication.** Détail : `seo/state/content-gap-queue.md` (Run 2026-09-25). _Baselines manquantes : export GSC frais ; run SoV 25/11 ; `internal-link-finder` ; outreach (domaines référents ≈ 0)._
+</details>
+
+<details><summary>Focus précédent (2026-11-23)</summary>
+> A12 23/11 : tech 🟡 5/6 (17/11, soft-404 /de 4e sem. — choix délibéré 200+noindex documenté dans `_redirects`, à arbitrer) ; SERP 19/11 absent top 10 sur 12/12 (kucoin #1 FR, guru99 #1 DE, bleap #1 EN, datawallet #1 ES, btc-echo #1 AT) ; IA 0/25 (18/11) ; decay et striking-distance vides (export GSC figé depuis 14/09, 70 j) ; aucun CRITIQUE → priorité = **content-gap**. Digest : `reporting/digest-2026-11-23.md`.
+
+**Action de la semaine : rédiger et publier BRIEF 1 du run content-gap du 25/09 — `/de/bitpanda-karte-stufen` (+ /at), non exécuté depuis 9 sem. ; vérifier paliers/seuils BEST/taux dans `cards` avant publication.** Détail : `seo/state/content-gap-queue.md` (Run 2026-09-25). _Baselines manquantes : export GSC frais ; `internal-link-finder` ; outreach (domaines référents ≈ 0)._
+</details>
+
+<details><summary>Focus précédent (2026-11-16)</summary>
+> A12 16/11 : tech 🟡 4/6 (10/11, soft-404 /de 3e sem.) ; SERP 12/11 absent top 10 sur 12/12 (guru99 #1 DE, bleap #1→#8 ES, btc-echo #1 AT sur Bitpanda Card, penchan.co #1 BE) ; IA 0/25 (11/11) ; decay et striking-distance vides (export GSC figé depuis 14/09, 63 j) ; aucun CRITIQUE → priorité = **content-gap**. Digest : `reporting/digest-2026-11-16.md`.
+
+**Action de la semaine : rédiger et publier BRIEF 1 du run content-gap du 25/09 — `/de/bitpanda-karte-stufen` (+ en/fr/es/it), non exécuté depuis 7+ sem. ; vérifier paliers/seuils/taux dans `cards` avant publication.** Détail : `seo/state/content-gap-queue.md` (Run 2026-09-25). _Baselines manquantes : export GSC frais ; `internal-link-finder` ; outreach (domaines référents ≈ 0) ; `curl -I` sur le 404 DE._
+</details>
+
+<details><summary>Focus précédent (2026-11-09)</summary>
+> A12 09/11 : tech 🟡 4/6 (03/11, 404 DE toujours à confirmer) ; SERP 05/11 absent top 10 sur 12/12 (Bleap #1 EN, penchan.co #1-2 BE / #2 AT) ; IA 0/25 (04/11) ; decay et striking-distance vides (export GSC figé depuis 14/09, 56 j) ; aucun CRITIQUE → priorité = **content-gap**. Digest : `reporting/digest-2026-11-09.md`.
+
+**Action de la semaine : rédiger et publier BRIEF 1 du run content-gap du 25/09 — `/de/bitpanda-karte-stufen` (+ en/fr/es/it), non exécuté depuis 6+ sem. ; vérifier paliers/seuils/taux dans `cards` avant publication.** Détail : `seo/state/content-gap-queue.md` (Run 2026-09-25). _Baselines manquantes : export GSC frais ; `internal-link-finder` ; outreach (domaines référents ≈ 0) ; `curl -I` sur le 404 DE._
+
+</details>
+
+<details><summary>Focus précédent (2026-11-02)</summary>
 > A12 02/11 : tech 🟡 5/6 (27/10, 404 à confirmer) ; SERP 29/10 absent top 10 sur 12/12 (Bleap #1 DE/ES, penchan.co entrant BE/AT) ; IA 0/25 (28/10) ; decay et striking-distance vides (export GSC figé depuis 14/09, 49 j) ; aucun CRITIQUE → priorité = **content-gap**. Digest : `reporting/digest-2026-11-02.md`.
 
 **Action de la semaine : rédiger et publier BRIEF 1 du run content-gap du 25/09 — `/de/bitpanda-karte-stufen` (+ en/fr/es/it), non exécuté depuis 5+ sem. ; vérifier paliers/seuils/taux dans `cards` avant publication.** Détail : `seo/state/content-gap-queue.md` (Run 2026-09-25). _Baselines manquantes : export GSC frais ; `internal-link-finder` ; outreach (domaines référents ≈ 0) ; `curl -I` sur le 404 DE._
+
+</details>
 
 <details><summary>Focus précédent (2026-10-26)</summary>
 
