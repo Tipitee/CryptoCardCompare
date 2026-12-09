@@ -106,3 +106,18 @@ Le seul point de synchro est **ce dépôt**. Chaque session lit ce fichier au d�
 - **Backlog non committé** (sorties d'agents accumulées depuis le 09/11 : state A3/A4/A8/A13, report/digest 09/11→07/12, perception 04/11, GSC 08/12) : commit refusé depuis ici car fichiers d'autres sessions → à committer par Thomas (`git add seo/ && git commit && git push`, vérifier d'abord `git status`).
 - `seo/gsc-data/daily.csv` absent d'origin → le workflow GSC pull n'a pas encore tourné avec succès (secret `GSC_SA_JSON`). Le ranking check de lundi s'arrêtera sur « données non rafraîchies » tant que ce n'est pas fait.
 - Tâche « Export cards data » : sans planning, prompt vague, autres dossiers (`Documents/Claude/...`) → inoffensive mais à supprimer ou préciser.
+
+---
+
+## 2026-12-09 (12h) — Câblage métriques GSC pour tous les agents
+
+**Fait :**
+- Les 2 « RESTE » de l'audit de 11h sont réglés : Tuesday tech health (A3) passé au protocole sync, backlog des sorties d'agents committé (`7d3c358`).
+- Nouveau `seo/agents/_METRIQUES-GSC.md` = source GSC UNIQUE pour tous les agents (cascade : dépôt origin/main `seo/gsc-data/*` → Supermetrics GW → fichiers locaux → alerte). Changer de source = éditer CE fichier, pas les prompts.
+- Câblé dans les 7 tâches : A3 (check 7 : chute impressions/clics 7j > 30 % = 🔴), A4 (position GSC réelle + page qui rank + cannibalisation, au lieu de la position WebSearch), A8 (demande prouvée par impressions ; page qui a déjà des impressions = « à améliorer », pas « nouvelle »), A12 (tendance 7v7 si le rapport de 08:00 n'a pas de données), A13 (tri par trafic + priorité aux cartes du top 10 trafic), Monday ranking (ne s'arrête plus si le dépôt est vide : bascule Supermetrics), Wednesday visibilité IA.
+- « Annulé » sur GitHub = run de déploiement de `d9efe5d` annulé (concurrency) car remplacé 2 min après par `2194094`, déployé avec succès. Aucun commit perdu ni reverté.
+
+**RESTE (Thomas) :**
+- Push des commits locaux.
+- Secret GitHub `GSC_SA_JSON` (le workflow GSC pull n'a encore jamais tourné : aucune exécution dans Actions). Sans lui, après la fin de l'essai Supermetrics (11/12), les agents tomberont sur les fichiers locaux du 08/12 puis sur l'alerte.
+- À noter : le workflow « Auto-article (hybride) » publie toujours (dernier run 07/12) alors que le BILAN évoque un gel de production — à trancher.
