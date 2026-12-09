@@ -18,11 +18,13 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { google } from 'googleapis';
 
-const SITE = process.env.GSC_SITE_URL || 'https://topcryptocards.eu/';
+// Propriété domaine (sc-domain:) — c'est elle qui est vérifiée dans GSC.
+const SITE = process.env.GSC_SITE_URL || 'sc-domain:topcryptocards.eu';
 const KEY_PATH = process.env.GSC_SA_KEY || new URL('./gsc-service-account.json', import.meta.url);
 
 let creds;
-try { creds = JSON.parse(readFileSync(KEY_PATH, 'utf8')); }
+// GitHub Actions : la clé arrive en secret (contenu JSON) via GSC_SA_JSON.
+try { creds = JSON.parse(process.env.GSC_SA_JSON || readFileSync(KEY_PATH, 'utf8')); }
 catch { console.error('❌ Clé compte de service introuvable. Voir le SETUP en tête de ce fichier.'); process.exit(1); }
 
 const auth = new google.auth.GoogleAuth({
@@ -35,31 +37,45 @@ const end = new Date();
 const start = new Date(Date.now() - 90 * 864e5);
 const fmt = d => d.toISOString().slice(0, 10);
 
-async function pull(dimension) {
+async function pull(dimensions, { rowLimit = 5000, from = start } = {}) {
   const res = await webmasters.searchanalytics.query({
     siteUrl: SITE,
-    requestBody: {
-      startDate: fmt(start), endDate: fmt(end),
-      dimensions: [dimension], rowLimit: 1000,
-    },
+    requestBody: { startDate: fmt(from), endDate: fmt(end), dimensions, rowLimit },
   });
   return res.data.rows || [];
 }
 
-function toCsv(rows, keyLabel) {
-  const head = `${keyLabel},clicks,impressions,ctr,position`;
-  const body = rows.map(r =>
-    `${String(r.keys[0]).replace(/,/g, ' ')},${r.clicks},${r.impressions},${(r.ctr * 100).toFixed(2)},${r.position.toFixed(1)}`
-  ).join('\n');
+const q = v => { const s = String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+// En-têtes identiques à l'export GSC (Top queries / Top pages…) : les agents les lisent tels quels.
+function toCsv(rows, labels) {
+  const head = [...labels, 'Clicks', 'Impressions', 'CTR', 'Position'].join(',');
+  const body = rows.map(r => [...r.keys.map(q), r.clicks, r.impressions,
+    `${(r.ctr * 100).toFixed(2)}%`, r.position.toFixed(2)].join(',')).join('\n');
   return head + '\n' + body + '\n';
 }
+const out = (name, csv) => {
+  writeFileSync(new URL(`../seo/gsc-data/${name}`, import.meta.url), csv);
+};
 
-const queries = await pull('query');
-writeFileSync(new URL('../seo/gsc-data/queries.csv', import.meta.url), toCsv(queries, 'query'));
-console.log(`✓ seo/gsc-data/queries.csv — ${queries.length} requêtes`);
+const queries = await pull(['query']);
+out('queries.csv', toCsv(queries, ['Top queries']));
+console.log(`✓ seo/gsc-data/queries.csv — ${queries.length} requêtes (90 j)`);
 
-const pages = await pull('page');
-writeFileSync(new URL('../seo/gsc-data/pages.csv', import.meta.url), toCsv(pages, 'page'));
-console.log(`✓ seo/gsc-data/pages.csv — ${pages.length} pages`);
+const pages = await pull(['page']);
+out('pages.csv', toCsv(pages, ['Top pages']));
+console.log(`✓ seo/gsc-data/pages.csv — ${pages.length} pages (90 j)`);
+
+// Série quotidienne 16 mois max (A14 Traffic-Drop + courbe du dashboard).
+const daily = await pull(['date'], { from: new Date(Date.now() - 480 * 864e5) });
+out('daily.csv', toCsv(daily, ['Date']));
+console.log(`✓ seo/gsc-data/daily.csv — ${daily.length} jours`);
+
+// Requête × page (cannibalisation, striking distance) et pays (segmentation marché), 28 j.
+const d28 = new Date(Date.now() - 28 * 864e5);
+const qp = await pull(['query', 'page'], { rowLimit: 25000, from: d28 });
+out('query-page-28d.csv', toCsv(qp, ['Query', 'Page']));
+const country = await pull(['country'], { from: d28 });
+out('countries-28d.csv', toCsv(country, ['Country']));
+console.log(`✓ query-page-28d.csv (${qp.length}) + countries-28d.csv (${country.length})`);
 
 console.log('\nA5 (decay) et A6 (striking-distance) peuvent maintenant tourner sur ces données.');
