@@ -33,6 +33,18 @@ const auth = new google.auth.GoogleAuth({
 });
 const webmasters = google.webmasters({ version: 'v3', auth });
 
+// Diagnostic d'accès (ni secret ni jeton affichés) : quel compte, quelles propriétés il voit.
+console.log(`Compte de service : ${creds.client_email} (projet ${creds.project_id})`);
+{
+  const { data } = await webmasters.sites.list();
+  const sites = (data.siteEntry || []).map(s => `${s.siteUrl} [${s.permissionLevel}]`);
+  console.log(`Propriétés visibles par ce compte : ${sites.length ? sites.join(', ') : 'AUCUNE'}`);
+  if (!(data.siteEntry || []).some(s => s.siteUrl === SITE)) {
+    console.error(`❌ ${SITE} n'est pas accessible à ${creds.client_email}. Search Console → propriété Domaine → Paramètres → Utilisateurs et autorisations → ajouter EXACTEMENT cette adresse.`);
+    process.exit(1);
+  }
+}
+
 const end = new Date();
 const start = new Date(Date.now() - 90 * 864e5);
 const fmt = d => d.toISOString().slice(0, 10);
