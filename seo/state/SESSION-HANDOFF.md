@@ -58,3 +58,37 @@ Le seul point de synchro est **ce dépôt**. Chaque session lit ce fichier au d�
 **Ajout 2026-12-09 — relevé GSC des requêtes « carte » (Supermetrics, 28 j) → `seo/ai-visibility/gsc-buyer-queries.csv` :**
 - Diagnostic : on est **invisibles sur Google aussi**, pas seulement dans les IA. 41 requêtes « card/carte/karte/tarjeta/carta », ~80 impressions, **0 clic**. Requêtes génériques en page 4-9 : « carte crypto france » pos 76, « migliori carte crypto » 73, « tarjeta crypto españa » 78. Seules positions top 10 : « fiat24 card » (3-5,5). Les IA citent le top Google → le 0 % IA en découle.
 - ⚠️ **L'essai Supermetrics expire le 2026-12-11.** Relais prévu : `.github/workflows/gsc-pull.yml` + `scripts/pull-gsc.mjs` — mais le workflow n'est **PAS committé** et le secret `GSC_SA_JSON` est à créer (setup ~10 min décrit en tête du yml). Tant que ce n'est pas fait, la tâche hebdo retombera sur `seo/gsc-data/queries.csv` (export du 08/12, sans pays).
+
+---
+
+## 2026-12-08 → 09 — Session « Website SEO report » (bilan complet + plan d'action)
+
+**Documents de référence (à lire avant toute action SEO) :**
+- `seo/BILAN-ET-PLAN-2026-12.md` — bilan complet + plan en 4 phases + section « Suivi d'exécution ».
+- `seo/state/etat-des-lieux-2026-12-08.md` — constats bruts : agents/tâches, GSC (indexation par sitemap, exploration, inspection), Cloudflare.
+
+**Diagnostic (vérifié GSC + Cloudflare le 08/12) :** chute du 09/11 = déclassement qualité site entier (core update de novembre), PAS technique : 0 action manuelle, 813 pages indexées stables, exploration normale, Googlebot autorisé par Cloudflare (573/0). Causes : index gonflé (37 % indexé, 529 « explorées non indexées », blog 27 %, cartes AT 3 %, BE 6 %), doublons marchés (`/de` remplacée par `/at` comme canonical), 82 % des impressions en EN, cannibalisation hub marque / fiche / avis, ~11 liens externes.
+
+**Fait (commits sur main) :**
+- `00d18c5` AT/BE : bug ThematicPage (toutes les thématiques be/at étaient indexables à cause de la propagation fr→be/de→at) ; homes `/at` `/be` en noindex ; hreflang de-AT/fr-BE → URL DE/FR quand la variante est noindex (`useHreflang` option `indexableMarkets` + `prune-noindex-from-sitemaps.mjs`) ; `MarketSuggestBanner` (pays via `/cdn-cgi/trace`, propose /at ou /be, mémorise le choix, pas de redirection IP forcée).
+- `af3133a` Blog : non-EN indexable seulement si impressions GSC (`src/data/blogIndexKeep.json`) ou sujet fiscal/régulation du marché lui-même (~520 → ~195 articles indexables).
+- `3d6cf34` `pull-gsc.mjs` : sc-domain, clé via `GSC_SA_JSON`, en-têtes format export, + `daily.csv`, `query-page-28d.csv`, `countries-28d.csv`.
+- `seo/gsc-data/queries.csv` + `pages.csv` rafraîchis le 08/12 via Supermetrics (90 j) ; anciens dans `history/*-2026-09-14.csv` ; `history/pages-normalized-2026-09-26_2026-11-08.csv` = meilleure période, par marché/type.
+- Tâche planifiée « Monday seo ranking check » réécrite : lit les CSV via `git show origin/main:seo/gsc-data/...`, synchro via `git log` (l'étape `session_info` est supprimée).
+- Cloudflare : GPTBot / PerplexityBot étaient bloqués par la règle managée « Block AI training crawlers » → Thomas a passé AI Crawl Control en Allow le 08/12.
+
+**EN COURS (attend validation de Thomas) :**
+- **Phase 1.5 — une seule URL par marque.** Page test Kraken publiée en artifact (« Krak page test ») : la fiche `/en/cards/kraken-krak-card` devient la référence, 301 depuis `/en/reviews/kraken-card` et `/en/brands/kraken` (tous marchés). Ensuite : Revolut, Trade Republic, Bybit, OKX. Rien n'est codé tant que Thomas n'a pas validé la page test.
+- Erreurs trouvées sur les 3 pages Krak (à corriger à la fusion) : **réseau affiché Visa alors que c'est une Mastercard** (donnée Supabase `card_network` probablement fausse) ; title « 1 % cashback » obsolète ; FAQ rendue deux fois sur la fiche ; « FCA = protection UE » ; « point faible : trust score élevé » ; jetons « KRA/KRAK ». Paliers réels (support Krak, maj 31/07/2026) : Starter 0 % / Lite 200 € 0,5 % / Pro 1 000 € 1 % / Elite 10 000 € 1,5 % / Max 50 000 € 2 %, payé EUR/GBP/BTC, sans plafond, hors DAB et < 0,49 €.
+
+**RESTE (côté Thomas) :**
+- `.github/workflows/gsc-pull.yml` est sur le Mac mais **non committé** : le token de push n'a pas le scope `workflow`. L'ajouter via l'interface web GitHub ou avec un token qui a ce scope, puis créer le secret `GSC_SA_JSON`. Urgent : l'essai Supermetrics expire le 11/12.
+- Tâches planifiées (je n'ai pas pu les modifier, permission refusée) : mettre en pause « Friday content gap brief » (gel de la production), réactiver « Tuesday tech health sentinel » ; A14 Traffic-Drop quotidien à créer une fois `GSC_SA_JSON` en place.
+- Gnosis Pay → `discontinued` avant le 20/12 (`seo/state/card-freshness-changes.json`, `node scripts/apply-card-updates.mjs` puis `--confirm`).
+- Fournir pour les fiches fusionnées : photos et captures du test réel + quelques phrases sur ce qui a vraiment été testé (sinon on retire la section) ; idéalement un vrai nom d'auteur.
+
+**Pièges :**
+- Depuis l'environnement Claude : `git push` est bloqué (403) et Supabase est injoignable → c'est Thomas qui pousse et applique les scripts Supabase.
+- Aucune modification Supabase faite par cette session.
+- `/de` devrait revenir dans l'index sous 2 à 4 semaines après le déploiement de `00d18c5` : à suivre dans GSC (inspection de `/de`).
+- Ne pas recommander de fusionner AT/BE en 301 : décision du 08/12 = on garde les marchés pour les visiteurs, seules les pages avec un vrai contenu local sont indexées.
