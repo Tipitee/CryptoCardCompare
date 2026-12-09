@@ -1,5 +1,21 @@
 # TopCryptoCards — Architecture Overview
 
+## ⚠️ COORDINATION MULTI-SESSIONS — À LIRE EN PREMIER (obligatoire)
+
+Plusieurs chats / agents Claude travaillent sur ce site **sans se voir en direct**. Le SEUL
+point de synchronisation est ce dépôt. Chaque session (Cowork, « Monday SEO ranking check »,
+tâches planifiées, agents SEO) DOIT :
+
+1. **Au démarrage** : `git pull --rebase origin main`, puis lire **`seo/state/SESSION-HANDOFF.md`**
+   (dernières entrées) et `git log --oneline -15`, pour savoir ce que les autres ont fait.
+2. **À la fin** : ajouter une entrée datée dans `seo/state/SESSION-HANDOFF.md` (fait / reste /
+   pièges / toute modif **Supabase** car elle n'apparaît pas dans un diff git), puis commit + push.
+3. **Un seul chat pousse à la fois** ; toujours `git pull --rebase` avant `git push` (chaque push
+   sur `main` déclenche un déploiement). Scripts Supabase **idempotents** : `--dry-run`/`--show`
+   avant tout `--apply`, ne jamais ré-appliquer une correction déjà faite (cf. handoff).
+
+Ne jamais committer de secret (hook `scripts/secret-scan.mjs` + `.gitignore` durci ; cf. `SECURITY.md`).
+
 ## Stack
 - **Frontend**: React 18 + TypeScript, Vite, Tailwind CSS
 - **Routing**: React Router v6 (multilingual, see below)
