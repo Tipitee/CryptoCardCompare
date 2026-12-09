@@ -54,3 +54,7 @@ Le seul point de synchro est **ce dépôt**. Chaque session lit ce fichier au d�
 **Pièges :**
 - Relevés manquants le 25/11 et le 02/12 (la tâche n'a pas tourné ou n'a rien écrit).
 - Perception mensuelle (`perception.md`) : prochaine exécution le 1er mercredi de janvier (06/01/2027).
+
+**Ajout 2026-12-09 — relevé GSC des requêtes « carte » (Supermetrics, 28 j) → `seo/ai-visibility/gsc-buyer-queries.csv` :**
+- Diagnostic : on est **invisibles sur Google aussi**, pas seulement dans les IA. 41 requêtes « card/carte/karte/tarjeta/carta », ~80 impressions, **0 clic**. Requêtes génériques en page 4-9 : « carte crypto france » pos 76, « migliori carte crypto » 73, « tarjeta crypto españa » 78. Seules positions top 10 : « fiat24 card » (3-5,5). Les IA citent le top Google → le 0 % IA en découle.
+- ⚠️ **L'essai Supermetrics expire le 2026-12-11.** Relais prévu : `.github/workflows/gsc-pull.yml` + `scripts/pull-gsc.mjs` — mais le workflow n'est **PAS committé** et le secret `GSC_SA_JSON` est à créer (setup ~10 min décrit en tête du yml). Tant que ce n'est pas fait, la tâche hebdo retombera sur `seo/gsc-data/queries.csv` (export du 08/12, sans pays).
