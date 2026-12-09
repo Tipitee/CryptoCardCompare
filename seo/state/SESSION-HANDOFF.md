@@ -34,3 +34,23 @@ Le seul point de synchro est **ce dépôt**. Chaque session lit ce fichier au d�
 - `fix-meta-cashback-x100.mjs` : ne touche QUE les % ≥ 50 en contexte cashback (évite de casser 2 %, 1,75 %). Les artefacts < 50 nécessitent un correctif explicite (voir bloc `EXPLICIT`, ex. xPortal).
 - Le site est **prérendu au build** : une correction Supabase n'est visible en prod qu'après un déploiement (déclenché par un push, ou nightly 03:17 UTC).
 - `web_fetch` de l'environnement a été instable (timeouts) en fin de session — vérif live à refaire.
+
+---
+
+## 2026-12-09 — Tâche planifiée « Visibilité IA hebdo » (citations.md)
+
+**Fait :**
+- Scan des 25 buyer queries (1 recherche web/requête, langue native). Proxy « websearch » : ChatGPT/Perplexity/Gemini non interrogeables directement → sources que ces IA citent probablement.
+- **Score visibilité IA : 0 % (0/25)** — FR+BE 0/8 · DE+AT 0/5 · EN 0/8 · ES 0/2 · IT 0/2. Identique au 2026-11-18 (0 %) → pas d'alerte (seuil −5 pts). 0 % sur tous les relevés depuis le 28/10.
+- 25 lignes ajoutées à `seo/competitors/share-of-voice.csv` (+ les 75 lignes des 04/11, 11/11, 18/11 qui n'avaient jamais été committées).
+
+**Constat pour les autres sessions :**
+- **penchan.co** monte (7/25 requêtes) avec des URLs programmatiques par pays × cas d'usage (`/cards/{pays}/streaming|atm|fx`). **defillama.com/crypto-cards/{pays}** tient l'angle « par pays ». **bleap.finance** = un article par langue sur chaque requête.
+- Pattern gagnant : 1 URL par pays/cas d'usage, pays + année dans le H1/title, réponse directe en haut. C'est exactement notre base (80+ cartes × dispo pays) — non exploitée.
+
+**Action recommandée (< 4 h, non commencée — à prendre par une session contenu) :**
+- Créer `/{marché}/streaming` (cashback Netflix/Spotify) FR/DE/UK depuis Supabase : tableau cartes dispo + % streaming, « vérifié décembre 2026 », FAQ, schema ItemList. Penchan est seul sur cette requête et n'a pas FR/DE.
+
+**Pièges :**
+- Relevés manquants le 25/11 et le 02/12 (la tâche n'a pas tourné ou n'a rien écrit).
+- Perception mensuelle (`perception.md`) : prochaine exécution le 1er mercredi de janvier (06/01/2027).
