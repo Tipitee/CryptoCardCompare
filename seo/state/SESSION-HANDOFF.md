@@ -121,3 +121,11 @@ Le seul point de synchro est **ce dépôt**. Chaque session lit ce fichier au d�
 - Push des commits locaux.
 - Secret GitHub `GSC_SA_JSON` (le workflow GSC pull n'a encore jamais tourné : aucune exécution dans Actions). Sans lui, après la fin de l'essai Supermetrics (11/12), les agents tomberont sur les fichiers locaux du 08/12 puis sur l'alerte.
 - À noter : le workflow « Auto-article (hybride) » publie toujours (dernier run 07/12) alors que le BILAN évoque un gel de production — à trancher.
+
+---
+
+## 2026-12-09 (16h) — Secret GSC_SA_JSON : presque bouclé
+
+**Fait :** compte de service `gsc-pull@topcryptocards.iam.gserviceaccount.com` (projet GCP `topcryptocards`, actif, clé JSON du 09/12) ; API Search Console activée ; secret GitHub `GSC_SA_JSON` créé et valide (le workflow s'authentifie). `pull-gsc.mjs` affiche maintenant le compte utilisé et les propriétés visibles (`736cea7`).
+**Bloquant :** Search Console refuse d'ajouter le compte (« email not found », reproduit le 09/12 à 15h20 UTC) → retard Google sur les comptes de service tout neufs. Le workflow échoue donc en 403 (« Propriétés visibles : AUCUNE »).
+**Suite :** rappel programmé le 10/12 vers 11h UTC pour réessayer l'ajout (Restreint). Si toujours refusé : option propriétaire délégué (décision Thomas). D'ici là, les agents utilisent Supermetrics (essai jusqu'au 11/12) via `seo/agents/_METRIQUES-GSC.md`.
