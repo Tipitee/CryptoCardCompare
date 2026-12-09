@@ -92,3 +92,17 @@ Le seul point de synchro est **ce dépôt**. Chaque session lit ce fichier au d�
 - Aucune modification Supabase faite par cette session.
 - `/de` devrait revenir dans l'index sous 2 à 4 semaines après le déploiement de `00d18c5` : à suivre dans GSC (inspection de `/de`).
 - Ne pas recommander de fusionner AT/BE en 301 : décision du 08/12 = on garde les marchés pour les visiteurs, seules les pages avec un vrai contenu local sont indexées.
+
+---
+
+## 2026-12-09 (11h) — Audit de synchro multi-agents
+
+**Fait :**
+- Tâches planifiées mises en conformité CLAUDE.md (sync au démarrage + entrée handoff + commit de LEURS fichiers uniquement à la fin, push tenté) : Wednesday AI citation, Thursday SERP (A4), Friday content gap (A8, + respecte un éventuel gel de production du BILAN), Saturday fraîcheur (A13, + recopie les changements non appliqués au lieu de les écraser), Monday ranking check, Monday digest (A12).
+- Conflit réglé : le « Focus de la semaine » du dashboard est désormais écrit par A12 seul (09:00) ; le ranking check (08:00) ne met à jour que la table.
+
+**RESTE (Thomas) :**
+- **Tuesday tech health (A3)** : modification refusée par le garde-fou → elle ne commit toujours pas et n'écrit pas au handoff. À ajouter à la main (même bloc FIN que les autres, fichier `seo/state/tech-health.md`).
+- **Backlog non committé** (sorties d'agents accumulées depuis le 09/11 : state A3/A4/A8/A13, report/digest 09/11→07/12, perception 04/11, GSC 08/12) : commit refusé depuis ici car fichiers d'autres sessions → à committer par Thomas (`git add seo/ && git commit && git push`, vérifier d'abord `git status`).
+- `seo/gsc-data/daily.csv` absent d'origin → le workflow GSC pull n'a pas encore tourné avec succès (secret `GSC_SA_JSON`). Le ranking check de lundi s'arrêtera sur « données non rafraîchies » tant que ce n'est pas fait.
+- Tâche « Export cards data » : sans planning, prompt vague, autres dossiers (`Documents/Claude/...`) → inoffensive mais à supprimer ou préciser.
