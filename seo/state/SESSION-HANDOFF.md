@@ -129,3 +129,24 @@ Le seul point de synchro est **ce dépôt**. Chaque session lit ce fichier au d�
 **Fait :** compte de service `gsc-pull@topcryptocards.iam.gserviceaccount.com` (projet GCP `topcryptocards`, actif, clé JSON du 09/12) ; API Search Console activée ; secret GitHub `GSC_SA_JSON` créé et valide (le workflow s'authentifie). `pull-gsc.mjs` affiche maintenant le compte utilisé et les propriétés visibles (`736cea7`).
 **Bloquant :** Search Console refuse d'ajouter le compte (« email not found », reproduit le 09/12 à 15h20 UTC) → retard Google sur les comptes de service tout neufs. Le workflow échoue donc en 403 (« Propriétés visibles : AUCUNE »).
 **Suite :** rappel programmé le 10/12 vers 11h UTC pour réessayer l'ajout (Restreint). Si toujours refusé : option propriétaire délégué (décision Thomas). D'ici là, les agents utilisent Supermetrics (essai jusqu'au 11/12) via `seo/agents/_METRIQUES-GSC.md`.
+
+---
+
+## 2026-12-09 — Session Cowork : SÉCURITÉ bouclée ✅
+
+**Fait (par Thomas, guidé) :**
+- **Supabase** : clés **legacy désactivées** (anon + service_role JWT) → la `service_role` fuitée dans l'historique git est **morte**. L'app tourne déjà sur les nouvelles clés (`sb_secret_` / `sb_publishable_`), aucun downtime. ⚠️ Ne PAS « re-enable » les legacy.
+- **Anthropic** : ancienne clé (fuite `…zgAA`) révoquée, nouvelle clé créée, **plafond de dépense** posé, crédits rechargés. MAJ dans `.env` local + secret Edge Function `ANTHROPIC_API_KEY`.
+- Garde-fous repo déjà en place (sessions précédentes) : scanner secrets + hook pre-commit, `.gitignore` durci, `SECURITY.md`.
+
+**Reste (mineur, optionnel) :** supprimer les 2 lignes `OLD_SUPABASE_URL/KEY` du `.env` (restes inutiles) ; rotation préventive `TOGETHER_API_KEY` (non urgente, non fuitée) ; vérifier que la nouvelle clé Anthropic est bien une clé **API** (préfixe `sk-ant-api03-` attendu) via un essai de génération d'article.
+
+**→ Toute la checklist sécurité de `SECURITY.md` est traitée** sauf la rotation préventive Together (optionnelle).
+
+---
+
+## 2026-12-10 — Tâche planifiée « SERP watch (A4) »
+**Mouvements matériels : aucun.** Absents du top 10 sur les 12 mots-clés prioritaires ; GSC (Supermetrics, 28 j) : 0 impression sur les 12 → rien à perdre, pas de cannibalisation. Liste priority modifiée (es/it/be/at retirés ; 4 nouveaux en baseline : sans frais, avec iban, nexo card avis, bitpanda card test).
+**Concurrents qui montent :** kucoin reprend #1 FR « meilleure carte crypto » (guru99 #1 → #13, variance à confirmer) ; moneyradar sort du top 10 (#12) ; cryptonews.fr entre #6. Top 5 stables ailleurs (cryptoslate EU, coingecko UK, journalducoin crypto.com avis 10 runs).
+**Source GSC :** dépôt indisponible (query-page-28d.csv absent d'origin/main) → Supermetrics, qui expire le 11/12 : le prochain run A4 n'aura plus de position GSC si GSC_SA_JSON n'est pas débloqué.
+**Action recommandée (non commencée) :** optimiser /fr/carte-crypto-avec-iban (title/H1 exacts, tableau Deblock/Krak/Bitpanda/Trade Republic avec IBAN FR vs étranger, liens internes depuis /fr/meilleure-carte-crypto et /fr/cartes-crypto-france) puis demander l'indexation GSC — SERP faible et hors intention.
