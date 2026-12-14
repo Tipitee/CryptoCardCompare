@@ -150,3 +150,11 @@ Le seul point de synchro est **ce dépôt**. Chaque session lit ce fichier au d�
 **Concurrents qui montent :** kucoin reprend #1 FR « meilleure carte crypto » (guru99 #1 → #13, variance à confirmer) ; moneyradar sort du top 10 (#12) ; cryptonews.fr entre #6. Top 5 stables ailleurs (cryptoslate EU, coingecko UK, journalducoin crypto.com avis 10 runs).
 **Source GSC :** dépôt indisponible (query-page-28d.csv absent d'origin/main) → Supermetrics, qui expire le 11/12 : le prochain run A4 n'aura plus de position GSC si GSC_SA_JSON n'est pas débloqué.
 **Action recommandée (non commencée) :** optimiser /fr/carte-crypto-avec-iban (title/H1 exacts, tableau Deblock/Krak/Bitpanda/Trade Republic avec IBAN FR vs étranger, liens internes depuis /fr/meilleure-carte-crypto et /fr/cartes-crypto-france) puis demander l'indexation GSC — SERP faible et hors intention.
+
+---
+
+## 2026-12-14 — Tâche planifiée « Weekly digest (A12) »
+- **Aucune donnée GSC fraîche** : pas de `report-2026-12-14.md` (A1 de 08:00 absent), `daily.csv` absent d'origin/main, Supermetrics TRIAL_EXPIRED (11/12). Digest fait sur l'export local du 08/12 (90 j) → tendance 7v7 par marché inconnue.
+- **LA action de la semaine (Thomas, ~10 min)** : débloquer la source GSC (BILAN 0.3) — ajouter `gsc-pull@topcryptocards.iam.gserviceaccount.com` (Restreint) à `sc-domain:topcryptocards.eu`, sinon propriétaire délégué ; relancer le workflow « GSC pull ».
+- Rappels : Gnosis Pay → discontinued avant le 20/12 ; main local avait 2 commits non poussés (c45ac82, 54b47cc) avant celui-ci.
+- Digest : `seo/reporting/digest-2026-12-14.md` ; Focus du dashboard mis à jour.

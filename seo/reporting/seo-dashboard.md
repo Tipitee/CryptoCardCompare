@@ -27,10 +27,16 @@ Mis à jour chaque semaine par les automations. C'est LE fichier à ouvrir.
 - Clics plats + visibilité ↑ = l'AI SEO compose de façon invisible au rank tracker → tenir le cap.
 - Un marché ↑ et un autre ↓ = aller voir le weekly report segmenté avant de conclure.
 
-## Focus de la semaine (maj 2026-12-07 — A12 Weekly Digest)
+## Focus de la semaine (maj 2026-12-14 — A12 Weekly Digest)
+> A12 14/12 : ⚠️ aucune donnée GSC fraîche (pas de rapport A1 ce lundi, `daily.csv` absent d'origin, Supermetrics expiré le 11/12) → tendance 7v7 par marché inconnue ; export local 08/12 (90 j) : clics EN 86 · ES 20 · FR 18 · IT 12 · BE 4 · AT 4 · DE 2 · PT 2. Tech 🟡 5/6 (08/12, soft-404 /de 7e sem.) ; SERP 10/12 absent top 10 sur 12/12 (kucoin #1 FR) ; IA 0/25 (09/12). Aucun CRITIQUE, decay/striking aveugles, content-gap gelé → priorité = **instrument de mesure (BILAN 0.3)**. Digest : `reporting/digest-2026-12-14.md`.
+
+**Action de la semaine : débloquer la source GSC — ajouter `gsc-pull@topcryptocards.iam.gserviceaccount.com` (Restreint) à `sc-domain:topcryptocards.eu` ou passer au propriétaire délégué, puis relancer « GSC pull ». Qui : Thomas.** _Rappels : Gnosis Pay → discontinued avant le 20/12 ; 2 commits locaux à pousser. Baselines manquantes : 7v7 par marché, rapport A1 14/12, refresh/striking-distance, domaines référents._
+
+<details><summary>Focus précédent (2026-12-07)</summary>
 > A12 07/12 : tech 🟡 5/6 (01/12, soft-404 /de 7e sem.) ; SERP 26/11 absent top 10 sur 12/12 (pas de run 03/12 ; guru99 #1 FR+DE, cryptoslate #1 EN, bybit wiki #1 ES, aranzulla #1 IT, revolut #1 BE, wko.at #1 AT) ; IA 0/25 (18/11, runs SoV 25/11 + 02/12 manquants) ; clics par marché inconnus (export GSC figé depuis 14/09, 84 j) ; decay/striking-distance vides ; aucun CRITIQUE → priorité = **content-gap**. Digest : `reporting/digest-2026-12-07.md`.
 
 **Action de la semaine : publier le draft Krak vs N26 (`seo/drafts/s-krak-vs-bank-n26-*`, 6 langues, déjà rédigé, demande GSC n°1) — fallback A8 compatible avec la pause nouveaux articles (commit 44c03e4) ; `/de/bitpanda-karte-stufen` reste le suivant (non exécuté depuis 10 sem.).** _Baselines manquantes : export GSC frais ; runs SoV 25/11 + 02/12 ; run SERP 03/12 ; `internal-link-finder` ; outreach (domaines référents ≈ 0)._
+</details>
 
 <details><summary>Focus précédent (2026-11-30)</summary>
 > A12 30/11 : tech 🟡 5/6 (24/11, soft-404 /de 5e sem., 200+noindex à arbitrer) ; SERP 26/11 absent top 10 sur 12/12 (guru99 #1 FR+DE, cryptoslate #1 EN, bybit wiki #1 ES, aranzulla #1 IT, revolut #1 BE, wko.at #1 AT) ; IA 0/25 (18/11, pas de run SoV le 25/11) ; clics par marché inconnus (export GSC figé depuis 14/09, 77 j) ; decay/striking-distance vides ; aucun CRITIQUE → priorité = **content-gap**. Digest : `reporting/digest-2026-11-30.md`.
