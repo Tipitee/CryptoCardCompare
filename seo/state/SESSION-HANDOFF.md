@@ -158,3 +158,9 @@ Le seul point de synchro est **ce dépôt**. Chaque session lit ce fichier au d�
 - **LA action de la semaine (Thomas, ~10 min)** : débloquer la source GSC (BILAN 0.3) — ajouter `gsc-pull@topcryptocards.iam.gserviceaccount.com` (Restreint) à `sc-domain:topcryptocards.eu`, sinon propriétaire délégué ; relancer le workflow « GSC pull ».
 - Rappels : Gnosis Pay → discontinued avant le 20/12 ; main local avait 2 commits non poussés (c45ac82, 54b47cc) avant celui-ci.
 - Digest : `seo/reporting/digest-2026-12-14.md` ; Focus du dashboard mis à jour.
+
+## 2026-12-14 — Tâche planifiée « SEO ranking check (lundi) »
+- **Source GSC :** fichiers locaux `seo/gsc-data/*.csv` (export 08/12, 90 j agrégé). Dépôt vide (daily.csv absent d'origin/main), Supermetrics expiré (TRIAL_EXPIRED 11/12) → pas de 7v7 / 28v28 / pays / cannibalisation.
+- **Tendance clics :** non mesurable. Agrégat 90 j : 150 clics / 24 104 impr. ; EN 82,2 % ; home /de absente (/at la remplace) ; money pages 9/10 hors top 20.
+- **Baisses :** aucune confirmable faute de données datées. 4 prisonniers de page 2 (avalanche, tria, ruby steel, Krak ES) avec titles/meta dans `seo/reporting/report-2026-12-14.md`.
+- **Action recommandée (non commencée) :** phase 0.3 — faire accepter `gsc-pull@topcryptocards.iam.gserviceaccount.com` dans Search Console (sinon propriétaire délégué), relancer « GSC pull », vérifier daily.csv sur origin/main.

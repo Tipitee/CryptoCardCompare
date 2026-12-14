@@ -3,23 +3,20 @@ Mis à jour chaque semaine par les automations. C'est LE fichier à ouvrir.
 
 ---
 
-> ⏸️ **Run 09/11 : exports GSC périmés (56 j) → analyse non exécutée.** Dernier état connu = crash du 14/09 (0 clic/28 j). Action : exporter GSC (2 min) puis /report. Voir report-2026-11-09.md.
+> ⚠️ **Run 14/12 : aucune source GSC fraîche** — daily.csv absent d'origin/main (compte de service pas encore accepté par Search Console), essai Supermetrics expiré le 11/12. Chiffres ci-dessous = export local 90 j du 08/12 (sans dates) → pas de 7v7/28v28. Détail : `reporting/report-2026-12-14.md`.
 
-## Cette semaine — 2026-09-14
+## Cette semaine — 2026-12-14
 
-> ♻️ **Run 14/09 sur le MÊME export que le 08/09** (gsc-data non rechargé depuis, 6 j < seuil 7 j mais figé) → aucun mouvement W/W nouveau à lire. Sync chat : depuis le dernier run, ajout du **marché Portugal (pt)** — `llms.txt` + `llms-full.txt` + top-up `cards.markets` Supabase (79/80 cartes déjà taguées), dates localisées + page 404 PT. Rien de neuf côté outreach (toujours à lancer).
-> 🔴 **CRASH confirmé, non résorbé.** Trend quotidien (Chart.csv) : pic W30 (26/07–01/08) = 2 892 imp/sem → chute W31 (387) → 147 → 122 → 94 → 72 → **95** (W36). **−94 % imp / −100 % clics sur 28 j vs 28 j précédents**, 0 clic depuis 4 sem. Cassure = migration Cloudflare (~28/07) + déploiements août. **L'hypothèse « reprise 3–6 sem. » du 24/08 est INFIRMÉE** (6 sem., aucune remontée) → cause structurelle, pas un lag de recrawl. Détail : `reporting/weekly-2026-09-08.md`.
-
-| Métrique | Cette semaine (09-08) | Réf. (08-18) | Tendance | Source |
+| Métrique | Cette semaine (14/12) | Réf. (14/09) | Tendance | Source |
 |---|---|---|---|---|
-| Impressions — 28 derniers j | **409** | ~6 388 (28 j préc.) | 🔴 −94 % | gsc-data/Chart |
-| Clics — 28 derniers j | **0** | 28 | 🔴 −100 % | gsc-data/Chart |
-| Clics organiques — total 3 mois | 43 | 43 | ➡️ (fenêtre glissante pré-crash) | gsc-data/pages |
-| Impressions — total 3 mois | ~14 167 | 13 818 | ➡️ (traîne pré-crash) | gsc-data/pages |
-| Clics EN / ES / FR / IT / DE / AT / BE / PT | 19 / 10 / 5 / 4 / 2 / 2 / 0 / 0 | 19/10/5/4/2/2/0 | ➡️ | gsc-data/pages |
-| Prisonniers page 2 (pos 11–20, >100 imp) | **0** | 1 | 🔴 tombé de page 2 | gsc-data/queries |
-| Positions requêtes money | pos **55–95** | idem | 🔴 jamais ranké | gsc-data/queries |
-| Doublons trailing-slash (paires ≥40 imp) | encore visibles (`/es`+`/es/`…) | ~57 | 🟡 purge stoppée (recrawl tari) | gsc-data/pages |
+| Clics 7 j vs 7 j préc. | n/d | — | ⚪ non mesurable | aucune source datée |
+| Clics / impressions — 90 j | **150 / 24 104** | 43 / ~14 167 (3 mois) | ➡️ agrégat, pas de tendance | gsc-data local 08/12 |
+| Part EN des impressions (90 j) | **82,2 %** | — | 🔴 KPI plan : toujours > 80 % | gsc-data/pages |
+| Impr. 90 j EN / ES / FR / DE / IT / PT / BE / AT | 19 807 / 1 505 / 965 / 768 / 487 / 220 / 173 / 131 | — | — | gsc-data/pages |
+| Home /de dans les pages à impressions | **absente** (/at : 18 impr.) | — | 🔴 KPI retour /de non atteint (mesure du 08/12) | gsc-data/pages |
+| Prisonniers page 2 (pages, pos 11–20, >100 imp) | **8** (dont Gnosis, discontinued) | 0 | 🟡 réserve snippet | gsc-data/pages |
+| Money pages (10) — clics 90 j / meilleure pos | 4 clics / 5,8 (fr cashback, 4 impr.) | pos 55–95 | 🔴 9/10 hors top 20 | gsc-data/pages |
+| Cannibalisation | n/d | — | ⚪ query-page absent | — |
 | Domaines référents | ≈ 0 | ≈ 0 | ➡️ | Ahrefs WT |
 
 ## Lire le dashboard
