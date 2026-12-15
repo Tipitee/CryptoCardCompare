@@ -3,20 +3,23 @@ Mis à jour chaque semaine par les automations. C'est LE fichier à ouvrir.
 
 ---
 
-> ⚠️ **Run 14/12 : aucune source GSC fraîche** — daily.csv absent d'origin/main (compte de service pas encore accepté par Search Console), essai Supermetrics expiré le 11/12. Chiffres ci-dessous = export local 90 j du 08/12 (sans dates) → pas de 7v7/28v28. Détail : `reporting/report-2026-12-14.md`.
+> 🔴 **Run 14/12 (relancé le 15/12 avec GSC réel, données au 12/12)** : 0 clic depuis le 09/11, impressions −97 % sur 28 j. Source GSC durable opérationnelle depuis le 15/12. Détail : `reporting/report-2026-12-14.md`.
 
 ## Cette semaine — 2026-12-14
 
-| Métrique | Cette semaine (14/12) | Réf. (14/09) | Tendance | Source |
+| Métrique | Cette semaine (au 12/12) | Période précédente | Tendance | Source |
 |---|---|---|---|---|
-| Clics 7 j vs 7 j préc. | n/d | — | ⚪ non mesurable | aucune source datée |
-| Clics / impressions — 90 j | **150 / 24 104** | 43 / ~14 167 (3 mois) | ➡️ agrégat, pas de tendance | gsc-data local 08/12 |
-| Part EN des impressions (90 j) | **82,2 %** | — | 🔴 KPI plan : toujours > 80 % | gsc-data/pages |
-| Impr. 90 j EN / ES / FR / DE / IT / PT / BE / AT | 19 807 / 1 505 / 965 / 768 / 487 / 220 / 173 / 131 | — | — | gsc-data/pages |
-| Home /de dans les pages à impressions | **absente** (/at : 18 impr.) | — | 🔴 KPI retour /de non atteint (mesure du 08/12) | gsc-data/pages |
-| Prisonniers page 2 (pages, pos 11–20, >100 imp) | **8** (dont Gnosis, discontinued) | 0 | 🟡 réserve snippet | gsc-data/pages |
-| Money pages (10) — clics 90 j / meilleure pos | 4 clics / 5,8 (fr cashback, 4 impr.) | pos 55–95 | 🔴 9/10 hors top 20 | gsc-data/pages |
-| Cannibalisation | n/d | — | ⚪ query-page absent | — |
+| Clics 7 j / 7 j préc. | **0** | 0 | ➡️ plancher | gsc-data/daily |
+| Impressions 7 j / 7 j préc. | **60** | 51 | 🟢 +18 % (volume infime) | gsc-data/daily |
+| Clics 28 j / 28 j préc. | **0** | 73 | 🔴 −100 % | gsc-data/daily |
+| Impressions 28 j / 28 j préc. | **233** | 8 752 | 🔴 −97 % | gsc-data/daily |
+| Position moyenne 28 j | **46,6** | 24,2 | 🔴 | gsc-data/daily |
+| Impr. 28 j EN / ES / DE / IT / FR / PT / BE / AT | 100 / 21 / 18 / 4 / 3 / 1 / 0 / 0 | — | — | query-page-28d |
+| Part EN des impressions | 68 % (28 j) · 80 % (90 j) | 82 % (export 08/12) | 🟡 | query-page-28d / pages |
+| Home /de dans les pages à impressions | **absente** (DEU = 1er pays, 40 impr.) | absente | 🔴 KPI retour /de non atteint | pages / countries-28d |
+| Prisonniers page 2 (pos 11–20, >100 imp, 28 j) | **0** | — | ⚪ plus de volume | query-page-28d |
+| Money pages — clics 28 j | **0** (5/10 avec impressions) | — | 🔴 | query-page-28d |
+| Cannibalisation (requêtes sur ≥ 2 URLs) | 3 (es, de, it ; 1–9 impr.) | — | 🟡 | query-page-28d |
 | Domaines référents | ≈ 0 | ≈ 0 | ➡️ | Ahrefs WT |
 
 ## Lire le dashboard

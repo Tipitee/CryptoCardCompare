@@ -169,3 +169,9 @@ Le seul point de synchro est **ce dépôt**. Chaque session lit ce fichier au d�
 - **Statut : 🟡** 5/6 checks OK (navigateur intégré, vrais statuts HTTP). Aucune régression vs 08/12.
 - ❌ Soft-404 (8e semaine) : /de/xxx-page-inexistante-404 → 200. Fix (Thomas/dev) : `/* /404.html 404` en fallback de `public/_redirects`.
 - **Tendance GSC 7 j : non mesurable** — daily.csv absent d'origin/main, Supermetrics TRIAL_EXPIRED. Fix (Thomas) : BILAN 0.3, ajouter `gsc-pull@topcryptocards.iam.gserviceaccount.com` à la propriété GSC puis relancer « GSC pull ».
+
+## 2026-12-15 — Ranking check du 14/12 relancé avec données GSC réelles (demande de Thomas)
+- **Source GSC :** dépôt origin/main (GSC pull opérationnel : compte de service ajouté par Thomas, 1er run OK 15/12 08:33 UTC `39c95df`). Données au 12/12. Supermetrics n'est plus nécessaire.
+- **Tendance :** 28 j 0 clic (vs 73) / 233 impr. (vs 8 752, −97 %), pos 46,6 (vs 24,2) ; 7 j stable au plancher (60 vs 51 impr.). Home /de toujours absente alors que DEU = 1er pays.
+- **Baisses :** toutes > 20 % sur 28 j, toutes les money pages (0 clic). Cannibalisation mineure : es mejor tarjeta, de krypto karte deutschland, it senza kyc.
+- **Action recommandée (non commencée) :** phase 1.7 — re-soumettre sitemaps, « Valider la correction » (explorée non indexée / canonical), inspecter et demander l'indexation de /de.
