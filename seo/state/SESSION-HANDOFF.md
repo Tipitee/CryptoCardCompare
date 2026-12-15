@@ -164,3 +164,8 @@ Le seul point de synchro est **ce dépôt**. Chaque session lit ce fichier au d�
 - **Tendance clics :** non mesurable. Agrégat 90 j : 150 clics / 24 104 impr. ; EN 82,2 % ; home /de absente (/at la remplace) ; money pages 9/10 hors top 20.
 - **Baisses :** aucune confirmable faute de données datées. 4 prisonniers de page 2 (avalanche, tria, ruby steel, Krak ES) avec titles/meta dans `seo/reporting/report-2026-12-14.md`.
 - **Action recommandée (non commencée) :** phase 0.3 — faire accepter `gsc-pull@topcryptocards.iam.gserviceaccount.com` dans Search Console (sinon propriétaire délégué), relancer « GSC pull », vérifier daily.csv sur origin/main.
+
+## 2026-12-15 — Tâche planifiée « Tech health (A3) »
+- **Statut : 🟡** 5/6 checks OK (navigateur intégré, vrais statuts HTTP). Aucune régression vs 08/12.
+- ❌ Soft-404 (8e semaine) : /de/xxx-page-inexistante-404 → 200. Fix (Thomas/dev) : `/* /404.html 404` en fallback de `public/_redirects`.
+- **Tendance GSC 7 j : non mesurable** — daily.csv absent d'origin/main, Supermetrics TRIAL_EXPIRED. Fix (Thomas) : BILAN 0.3, ajouter `gsc-pull@topcryptocards.iam.gserviceaccount.com` à la propriété GSC puis relancer « GSC pull ».
