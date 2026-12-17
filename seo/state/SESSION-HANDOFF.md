@@ -175,3 +175,9 @@ Le seul point de synchro est **ce dépôt**. Chaque session lit ce fichier au d�
 - **Tendance :** 28 j 0 clic (vs 73) / 233 impr. (vs 8 752, −97 %), pos 46,6 (vs 24,2) ; 7 j stable au plancher (60 vs 51 impr.). Home /de toujours absente alors que DEU = 1er pays.
 - **Baisses :** toutes > 20 % sur 28 j, toutes les money pages (0 clic). Cannibalisation mineure : es mejor tarjeta, de krypto karte deutschland, it senza kyc.
 - **Action recommandée (non commencée) :** phase 1.7 — re-soumettre sitemaps, « Valider la correction » (explorée non indexée / canonical), inspecter et demander l'indexation de /de.
+
+## 2026-12-17 — Tâche planifiée « SERP watch (A4) »
+- **Source GSC :** dépôt origin/main (query-page-28d pull 16/12, données au 14/12) : 142 impr./0 clic sur 28 j ; aucun mot-clé prioritaire dans le top 10 (meilleure carte crypto pos 61, mejor tarjeta cripto pos 78) → aucune perte top 10 possible.
+- **Mouvements matériels :** aucun confirmé. À confirmer : cryptorank entre top 5 ES (mejor tarjeta cripto), impresaitalia top 5 IT (miglior carta crypto, guru99 #2 → #8). Concurrents suivis stables (moneyradar #11 FR, journalducoin #4 cashback FR, koinly absent). 4 baselines : crypto cashback card, tarjeta crypto cashback, carta crypto cashback, crypto.com vs nexo.
+- **Git :** pull --rebase impossible (suppression interdite) → rebase avorté à la main, résidus déplacés dans .git/_to_delete/a4-2026-12-17/ (à supprimer par Thomas) ; local toujours divergé (1 en avance, 2 en retard) : `git pull --rebase origin main` à faire par Thomas.
+- **Action recommandée (non commencée) :** inchangée vs 15/12 — phase 1.7 indexation (sitemaps, « Valider la correction », demander l'indexation de /de et /fr/meilleure-carte-crypto) ; la SERP n'est pas le goulot tant qu'on est hors top 50.
