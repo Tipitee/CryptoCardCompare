@@ -42,12 +42,12 @@ const REVIEW_TITLE_FALLBACK: Record<string, (name: string) => string> = {
 
 /** Fallback meta description when no i18n translation exists */
 const REVIEW_DESC_FALLBACK: Record<string, (name: string) => string> = {
-  fr: (n) => `Avis complet ${n} ${YEAR} : cashback, frais annuels, staking, avantages et inconvénients. Notre test et verdict objectif.`,
+  fr: (n) => `Avis complet ${n} ${YEAR} : cashback, frais annuels, staking, avantages et inconvénients. Notre analyse et verdict objectif.`,
   de: (n) => `Vollständiger Test ${n} ${YEAR}: Cashback, Jahresgebühren, Staking, Vor- und Nachteile. Unser objektives Fazit.`,
-  es: (n) => `Reseña completa ${n} ${YEAR}: cashback, comisiones, staking, ventajas y desventajas. Nuestro test y veredicto.`,
-  it: (n) => `Recensione completa ${n} ${YEAR}: cashback, commissioni, staking, pro e contro. Il nostro test e verdetto.`,
-  en: (n) => `Full review of ${n} ${YEAR}: cashback, annual fees, staking, pros and cons. Our complete test and verdict.`,
-  pt: (n) => `Análise completa ${n} ${YEAR}: cashback, comissões anuais, staking, prós e contras. O nosso teste e veredicto objetivo.`,
+  es: (n) => `Reseña completa ${n} ${YEAR}: cashback, comisiones, staking, ventajas y desventajas. Nuestro análisis y veredicto.`,
+  it: (n) => `Recensione completa ${n} ${YEAR}: cashback, commissioni, staking, pro e contro. La nostra analisi e verdetto.`,
+  en: (n) => `Full review of ${n} ${YEAR}: cashback, annual fees, staking, pros and cons. Our complete analysis and verdict.`,
+  pt: (n) => `Análise completa ${n} ${YEAR}: cashback, comissões anuais, staking, prós e contras. A nossa análise e veredicto objetivo.`,
 };
 
 const VIEW_CARD_LABEL: Record<string, string> = {
@@ -574,7 +574,7 @@ export default function ReviewPage() {
                 {review.cardName}, {l.reviewWord} {new Date(review.updatedAt).getFullYear()}
               </h1>
               <p className="text-slate-400 text-sm mb-4">
-                {l.updatedOn} {new Date(review.updatedAt).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long', year: 'numeric' })} · {l.network} {review.network} · {({ fr: 'Testé par', de: 'Getestet von', es: 'Probado por', it: 'Testato da', en: 'Tested by', pt: 'Testado por' } as Record<string, string>)[dl] ?? 'Tested by'}{' '}
+                {l.updatedOn} {new Date(review.updatedAt).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long', year: 'numeric' })} · {l.network} {review.network} · {({ fr: 'Analysé par', de: 'Geprüft von', es: 'Analizado por', it: 'Analizzato da', en: 'Reviewed by', pt: 'Analisado por' } as Record<string, string>)[dl] ?? 'Reviewed by'}{' '}
                 <a href={`https://topcryptocards.eu${AUTHORS.tipitee.urls[dl] ?? AUTHORS.tipitee.urls.en}`} rel="author" className="text-cyan-accent hover:underline">{AUTHORS.tipitee.name}</a>
               </p>
 

@@ -193,7 +193,7 @@ export const CARD_REVIEWS: CardReview[] = [
       experience: `La gestion de la carte se fait directement dans l'application Binance, qui est très complète. La carte est compatible **Apple Pay** et **Google Pay**. L'expérience d'utilisation est fluide pour les utilisateurs habitués à Binance. Le support client est toutefois critiqué pour ses délais de réponse parfois très longs.`,
     },
     affiliateLink: 'https://www.binance.com/fr/cards',
-    metaTitle: 'Binance Card Avis 2026, Jusqu\'à 8 % Cashback BNB, Notre Test',
+    metaTitle: 'Binance Card Avis 2026, Jusqu\'à 8 % Cashback BNB, Notre Avis',
     metaDescription: 'Avis Binance Card 2026 : cashback jusqu\'à 8 % en BNB, sans staking, sans frais annuels. Avantages, inconvénients et notre verdict complet.',
   },
 
@@ -244,7 +244,7 @@ export const CARD_REVIEWS: CardReview[] = [
       experience: `L'application Bybit est bien conçue et permet une gestion complète de la carte. Les transactions apparaissent en temps réel, et le cashback est crédité rapidement. La carte est compatible **Apple Pay** et **Google Pay**. Le support client est disponible 24h/24 via chat, avec des temps de réponse variables.`,
     },
     affiliateLink: 'https://www.bybit.com/en/card',
-    metaTitle: 'Bybit Card Avis 2026, 10 % Cashback Sans Staking, Notre Test',
+    metaTitle: 'Bybit Card Avis 2026, 10 % Cashback Sans Staking, Notre Avis',
     metaDescription: 'Avis Bybit Card 2026 : cashback jusqu\'à 10 % en MNT, sans staking requis, zéro frais annuels. Test complet, avantages et inconvénients.',
   },
 
@@ -295,7 +295,7 @@ export const CARD_REVIEWS: CardReview[] = [
     },
     affiliateLink: 'https://my.okx.com/en-eu/join/38568052',
     metaTitle: 'OKX Card Avis 2026, Test Complet, Cashback & Frais',
-    metaDescription: 'Avis OKX Card 2026 : cashback jusqu\'à 3 %, compatible 30+ cryptos, zéro frais annuels. Notre test complet avec avantages, inconvénients et verdict.',
+    metaDescription: 'Avis OKX Card 2026 : cashback jusqu\'à 3 %, compatible 30+ cryptos, zéro frais annuels. Notre analyse complète avec avantages, inconvénients et verdict.',
   },
 
   // ─────────────────────────────────────────────── COINBASE ───
@@ -346,7 +346,7 @@ export const CARD_REVIEWS: CardReview[] = [
       experience: `L'application Coinbase est la plus simple d'utilisation du marché, pensée pour les novices. La carte est compatible **Apple Pay** et **Google Pay**. La gestion des cryptos, le suivi du cashback et les paramètres de la carte sont accessibles en quelques taps. Support client disponible par email et chat, mais avec des délais parfois importants.`,
     },
     affiliateLink: 'https://www.coinbase.com/fr/card',
-    metaTitle: 'Coinbase Card Avis 2026, 4 % Cashback Sans Staking, Notre Test',
+    metaTitle: 'Coinbase Card Avis 2026, 4 % Cashback Sans Staking, Notre Avis',
     metaDescription: 'Avis Coinbase Card 2026 : cashback 4 % en XLM ou 1 % en BTC, aucun staking requis, plateforme la plus régulée. Test complet et verdict.',
   },
 
@@ -449,7 +449,7 @@ export const CARD_REVIEWS: CardReview[] = [
     },
     affiliateLink: 'https://www.bitpanda.com/fr/card',
     metaTitle: 'Bitpanda Card Avis 2026, Test Complet, Cashback & Sécurité',
-    metaDescription: 'Avis Bitpanda Card 2026 : cashback 1 % en BEST, plateforme européenne régulée, zéro frais annuels. Notre test complet de la carte Bitpanda.',
+    metaDescription: 'Avis Bitpanda Card 2026 : cashback 1 % en BEST, plateforme européenne régulée, zéro frais annuels. Notre analyse complète de la carte Bitpanda.',
   },
 
   // ─────────────────────────────────────────────── WIREX ───
@@ -499,7 +499,7 @@ export const CARD_REVIEWS: CardReview[] = [
     },
     affiliateLink: 'https://wirexapp.com/fr',
     metaTitle: 'Wirex Card Avis 2026, Test Complet, Cashback WXT & Frais',
-    metaDescription: 'Avis Wirex Card 2026 : cashback jusqu\'à 8 % en WXT, 150+ pays, multi-devises. Notre test complet avec avantages, inconvénients et verdict.',
+    metaDescription: 'Avis Wirex Card 2026 : cashback jusqu\'à 8 % en WXT, 150+ pays, multi-devises. Notre analyse complète avec avantages, inconvénients et verdict.',
   },
 
   // ─────────────────────────────────────────────── LEDGER ───
